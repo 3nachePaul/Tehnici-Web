@@ -1,0 +1,8 @@
+# Etapa2.1, Etapa4.23
+# Task 4.21: Folderul node_modules si folderele generate de aplicatie (Task 4.20)
+node_modules/
+temp/
+logs/
+backup/
+fisiere_uploadate/
+.DS_Store

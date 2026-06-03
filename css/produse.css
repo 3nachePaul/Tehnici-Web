@@ -1,0 +1,282 @@
+/* Etapa5.4, Etapa6.3 */
+/* EXERCITIU: format-entitati + stilizare-inputuri */
+
+#pagina-produse,
+.produs-unic {
+    width: 100%;
+}
+
+#filtre-produse {
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--product-border, #d6c7b7);
+    padding: 1rem;
+    background: var(--product-panel-bg, #fffaf0);
+}
+
+.range-filtru {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.mesaj-validare {
+    color: #9b1c1c;
+    font-weight: 800;
+    min-height: 1.2rem;
+}
+
+#lista-produse {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1rem;
+}
+
+.produs-card {
+    border: 1px solid var(--product-border, #d6c7b7);
+    padding: 1rem;
+    background: var(--product-card-bg, #fff);
+    position: relative;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.produs-card.produs-pastrat {
+    border-color: var(--warm-orange);
+    box-shadow: 0 0 0 0.2rem rgba(255, 140, 66, 0.22);
+}
+
+.etichete-produs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.35rem 0 0.6rem;
+}
+
+.produs-card[hidden] {
+    display: none !important;
+}
+
+.produs-card h3 {
+    margin-top: 0;
+}
+
+.produs-date {
+    display: grid;
+    grid-template-columns: 1fr 145px;
+    gap: 0.8rem;
+    align-items: start;
+}
+
+.produs-date table,
+.produs-unic table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.produs-date th,
+.produs-date td,
+.produs-unic th,
+.produs-unic td {
+    border: 1px solid var(--product-border, #d6c7b7);
+    padding: 0.35rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.actiuni-produs {
+    float: right;
+    margin-left: 0.5rem;
+}
+
+.produs-imagine-link img,
+.produs-unic img {
+    display: block;
+    width: 145px;
+    height: 145px;
+    max-width: none;
+    min-width: 0;
+    object-fit: cover;
+    border: 2px solid var(--coffee-brown);
+}
+
+.produs-pret {
+    font-size: 1.1rem;
+}
+
+.sort-select {
+    width: auto;
+    min-width: 11rem;
+}
+
+.paginare-produse {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.produs-unic-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.produs-unic img {
+    width: 260px;
+    height: 260px;
+}
+
+.galerie-produs-unic {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.grid-sumar-produse,
+.produse-set,
+.lista-seturi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.8rem;
+}
+
+.grid-sumar-produse a,
+.produse-set a,
+.set-card {
+    border: 1px solid var(--product-border, #d6c7b7);
+    background: var(--product-card-bg, #fff);
+    padding: 0.75rem;
+    text-decoration: none;
+}
+
+.grid-sumar-produse img,
+.produse-set img {
+    width: 100%;
+    height: 120px;
+    min-width: 0;
+    max-width: none;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.modal-produs-rapid {
+    position: fixed;
+    inset: 0;
+    z-index: 2200;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-produs-continut {
+    width: min(92vw, 520px);
+    background: var(--product-card-bg, #fff);
+    color: inherit;
+    border: 3px solid var(--warm-orange);
+    padding: 1rem;
+    position: relative;
+    box-shadow: var(--box-shadow);
+}
+
+.modal-produs-continut button {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+}
+
+.modal-produs-continut img {
+    width: 100%;
+    height: 220px;
+    min-width: 0;
+    max-width: none;
+    object-fit: cover;
+}
+
+.toast-calcul-produse {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2000;
+    background: var(--coffee-brown);
+    color: var(--cream);
+    border: 2px solid var(--warm-orange);
+    padding: 0.9rem 1.1rem;
+    box-shadow: var(--box-shadow);
+    font-weight: 800;
+}
+
+:root[data-theme="dark"] {
+    --product-panel-bg: #211710;
+    --product-card-bg: #17100c;
+    --product-border: #755a43;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] main > section,
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] header {
+    background: #130d09 !important;
+    color: #f1ebd7;
+}
+
+:root[data-theme="dark"] a {
+    color: #ffb86b;
+}
+
+.theme-switch {
+    margin-left: auto;
+    margin-right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.theme-select {
+    width: 6.5rem;
+}
+
+:root[data-theme="light"] .theme-icon-dark,
+:root[data-theme="dark"] .theme-icon-light {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .produs-date,
+    .produs-unic-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .range-filtru {
+        grid-template-columns: 1fr;
+    }
+
+.butoane-produse .btn-text {
+        display: none;
+    }
+}
+
+.salveaza-filtrare {
+    display: flex;
+    align-items: center;
+    min-height: 31px;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--product-border, #d6c7b7);
+    background: var(--product-card-bg, #fff);
+}
+
+.accordion-produs {
+    margin: 0.8rem 0;
+    clear: both;
+}
+
+.accordion-produs .accordion-button {
+    min-height: 2.5rem;
+    padding: 0.55rem 0.75rem;
+    font-weight: 800;
+}
+
+.accordion-produs .accordion-body {
+    padding: 0.75rem;
+}

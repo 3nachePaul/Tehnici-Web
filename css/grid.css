@@ -1,3 +1,5 @@
+/* Etapa2.4, Etapa2.9 */
+/* EXERCITIU: schema-cromatica-layout-design */
 :root {
     --page-margin-large: 2rem;
     --page-margin-medium: 1rem;
@@ -13,25 +15,57 @@
     --box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+/* Etapa2.9 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
+body {
+    font-family: 'Inconsolata', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Etapa2.3 */
+/* EXERCITIU: layout-grid */
 main {
     display: grid;
-    gap: 10px;
     padding: 10px;
 }
 
+/* Etapa2.4 */
+/* EXERCITIU: design-rudimentar */
 main > section {
-    background-color: #f0f0f0;
-    padding: 20px;
+    background-color: var(--bg-color-sections);
+    padding: var(--padding);
     border: 1px solid #ddd;
-    transition: font-size 0.3s ease;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    min-width: 0;
 }
 
+main > section:only-child,
+#pagina-produse,
+.produs-unic,
+.produse-similare,
+.seturi-produs,
+.panou-formular-utilizator,
+.pagina-mentenanta {
+    grid-column: 1 / -1;
+    width: min(100%, 1180px);
+    justify-self: center;
+}
+
+#pagina-produse {
+    width: 100%;
+}
+
+/* Etapa2.4 */
+/* Task 2.3: header/footer */
 header {
     font-family: 'Inconsolata', monospace;
     background-color: var(--bg-color-header);
@@ -39,6 +73,7 @@ header {
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     margin: 0 var(--page-margin-large);
+    max-width: calc(100% - 2 * var(--page-margin-large));
 }
 
 footer {
@@ -47,145 +82,139 @@ footer {
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     margin: 0 var(--page-margin-large);
+    max-width: calc(100% - 2 * var(--page-margin-large));
 }
 
-h2 {
-    transition: font-size 0.3s ease;
-}
-
-h3 {
-    transition: font-size 0.3s ease;
-}
-
-p {
-    transition: font-size 0.3s ease;
-}
-
+/* Etapa2.4 */
+/* EXERCITIU: media-responsive */
 img, video {
     width: 100%;
     max-width: 600px;
-    min-width: 300px;
+    min-width: 200px;
     height: auto;
 }
 
+/* Tranzitii text */
+h2 { transition: font-size 0.3s ease; }
+h3 { transition: font-size 0.3s ease; }
+p  { transition: font-size 0.3s ease; }
+
+/* Etapa2.4 */
+/* EXERCITIU: layout-grid responsive */
+
+/* Ecran mare */
 @media (min-width: 1200px) {
     main {
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: auto auto auto auto;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: var(--grid-gap-large);
+        margin: 0 var(--page-margin-large);
         grid-template-areas:
-            "area1 area1 area1 area1"
-            "area8 area8 area8 area8"
-            "area3 area2 area2 area4"
-            "area5 area6 area7 area7";
+            "area1 area1 area1"
+            "area2 area3 area3"
+            "area2 area4 area4"
+            "gallery gallery gallery"
+            "area5 area6 area7"
+            "area8 area8 area8";
     }
 
-    #about-us { grid-area: area1; }
-    #table { grid-area: area2; }
-    #events { grid-area: area3; }
-    #announcements { grid-area: area4; }
-    #onlineUsers { grid-area: area5; }
+    #about-us         { grid-area: area1; }
+    #table            { grid-area: area2; }
+    #events           { grid-area: area3; }
+    #announcements    { grid-area: area4; }
+    #galerie-statica  { grid-area: gallery; }
+    #onlineUsers      { grid-area: area5; }
     #userAndStatistics { grid-area: area6; }
     #siteAndServerInfo { grid-area: area7; }
-    #extra { grid-area: area8; }
+    #extra            { grid-area: area8; }
 
-    body {
-        font-size: 1.2rem;
-    }
-
-    h2 {
-        font-size: 1.6rem;
-    }
-
-    h3 {
-        font-size: 1.4rem;
-    }
-
-    p {
-        font-size: 1.2rem;
-    }
+    /* Text mare */
+    body { font-size: 1.2rem; }
+    h2   { font-size: 1.6rem; }
+    h3   { font-size: 1.4rem; }
+    p    { font-size: 1.2rem; }
 }
 
+/* Ecran mediu */
 @media (min-width: 768px) and (max-width: 1199px) {
     main {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: auto auto auto auto auto auto auto auto;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--grid-gap-medium);
+        margin: 0 var(--page-margin-medium);
         grid-template-areas:
             "area1 area1"
-            "area8 area8"
-            "area3 area2"
-            "area4 area5"
-            "area6 area7";
+            "area2 area3"
+            "area4 area4"
+            "gallery gallery"
+            "area5 area6"
+            "area7 area8";
     }
 
-    #about-us { grid-area: area1; }
-    #table { grid-area: area2; }
-    #events { grid-area: area3; }
-    #announcements { grid-area: area4; }
-    #onlineUsers { grid-area: area5; }
+    #about-us         { grid-area: area1; }
+    #table            { grid-area: area2; }
+    #events           { grid-area: area3; }
+    #announcements    { grid-area: area4; }
+    #galerie-statica  { grid-area: gallery; }
+    #onlineUsers      { grid-area: area5; }
     #userAndStatistics { grid-area: area6; }
     #siteAndServerInfo { grid-area: area7; }
-    #extra { grid-area: area8; }
+    #extra            { grid-area: area8; }
 
-    body {
-        font-size: 1rem;
-    }
-
-    h2 {
-        font-size: 1.4rem;
-    }
-
-    h3 {
-        font-size: 1.2rem;
-    }
-
-    p {
-        font-size: 1rem;
-    }
+    /* Text mediu */
+    body { font-size: 1rem; }
+    h2   { font-size: 1.4rem; }
+    h3   { font-size: 1.2rem; }
+    p    { font-size: 1rem; }
 }
 
+/* Ecran mic */
 @media (max-width: 767px) {
-    main {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-template-areas:
-            "area1"
-            "area8"
-            "area3"
-            "area2"
-            "area4"
-            "area5"
-            "area6"
-            "area7";
+    header,
+    footer {
+        margin: 0 var(--page-margin-small);
+        max-width: calc(100% - 2 * var(--page-margin-small));
     }
 
-    #about-us { grid-area: area1; }
-    #table { grid-area: area2; }
-    #events { grid-area: area3; }
-    #announcements { grid-area: area4; }
-    #onlineUsers { grid-area: area5; }
+    main {
+        grid-template-columns: 1fr;
+        gap: var(--grid-gap-small);
+        margin: 0 var(--page-margin-small);
+        padding: var(--page-margin-small);
+        grid-template-areas:
+            "area1"
+            "area2"
+            "area3"
+            "area4"
+            "gallery"
+            "area5"
+            "area6"
+            "area7"
+            "area8";
+    }
+
+    #about-us         { grid-area: area1; }
+    #table            { grid-area: area2; }
+    #events           { grid-area: area3; }
+    #announcements    { grid-area: area4; }
+    #galerie-statica  { grid-area: gallery; }
+    #onlineUsers      { grid-area: area5; }
     #userAndStatistics { grid-area: area6; }
     #siteAndServerInfo { grid-area: area7; }
-    #extra { grid-area: area8; }
+    #extra            { grid-area: area8; }
 
+    /* Fara animatii pe mobil */
     * {
         animation: none !important;
         transition: none !important;
     }
 
-    body {
-        font-size: 0.8rem;
-    }
+    /* Text mic */
+    body { font-size: 0.8rem; }
+    h2   { font-size: 1.2rem; }
+    h3   { font-size: 1rem; }
+    p    { font-size: 0.8rem; }
 
-    h2 {
-        font-size: 1.2rem;
-    }
-
-    h3 {
-        font-size: 1rem;
-    }
-
-    p {
-        font-size: 0.8rem;
+    img,
+    video {
+        min-width: 0;
     }
 }
-

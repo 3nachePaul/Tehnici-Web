@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Administrare - Our Coffee Shop</title>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    <main>
+        <!-- Etapa8.1 -->
+        <!-- EXERCITIU: sistem_utilizatori-administrare-produse -->
+        <section>
+            <h2>Administrare produse</h2>
+            <form method="post" action="/admin/produse/adauga" class="formular-utilizator">
+                <h3>Adauga produs</h3>
+                <label>ID<input class="form-control" type="number" name="id" required></label>
+                <label>Nume<input class="form-control" name="nume" required></label>
+                <label>Descriere<textarea class="form-control" name="descriere" required></textarea></label>
+                <label>Imagine<input class="form-control" name="imagine" value="/resurse/ImaginiGenerale/ImagineTask1Origial.webp"></label>
+                <label>Categorie<select class="form-select" name="categorie"><option>cafea</option><option>ceai</option><option>desert</option><option>patiserie</option><option>bautura_rece</option></select></label>
+                <label>Subcategorie<input class="form-control" name="subcategorie" required></label>
+                <label>Pret<input class="form-control" type="number" step="0.01" min="0" name="pret" required></label>
+                <label>Gramaj<input class="form-control" type="number" min="1" name="gramaj_ml" required></label>
+                <label>Intensitate<input class="form-control" name="intensitate" required></label>
+                <label>Ingrediente<input class="form-control" name="ingrediente" required></label>
+                <label>Origine<input class="form-control" name="origine" required></label>
+                <label>Calorii<input class="form-control" type="number" min="0" name="calorii" value="0"></label>
+                <label>Stoc<input class="form-control" type="number" min="0" name="stoc" value="0"></label>
+                <label><input type="checkbox" name="disponibil" checked> disponibil</label>
+                <button class="btn btn-primary" type="submit">Adauga</button>
+            </form>
+            <table class="table table-striped table-hover table-bordered">
+                <thead><tr><th>ID</th><th>Nume</th><th>Categorie</th><th>Stoc</th><th>Pret</th><th>Actiuni</th></tr></thead>
+                <tbody>
+                    <% produse.forEach(function(p) { %>
+                        <tr>
+                            <td><%= p.id %></td>
+                            <td colspan="4">
+                                <form method="post" action="/admin/produse/modifica" class="rand-admin-produs">
+                                    <input type="hidden" name="id" value="<%= p.id %>">
+                                    <input class="form-control form-control-sm" name="nume" value="<%= p.nume %>">
+                                    <span><%= p.categorie %></span>
+                                    <input class="form-control form-control-sm" type="number" name="stoc" min="0" value="<%= p.stoc %>">
+                                    <input class="form-control form-control-sm" type="number" step="0.01" name="pret" min="0" value="<%= p.pret_numar %>">
+                                    <button class="btn btn-sm btn-primary" type="submit">Modifica</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="/admin/produse/sterge">
+                                    <input type="hidden" name="id" value="<%= p.id %>">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Sterge</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

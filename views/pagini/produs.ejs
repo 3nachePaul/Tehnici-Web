@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title><%= produs.nume %> - Our Coffee Shop</title>
+</head>
+<body>
+    <div class="watermark">
+        <b>Enache<br>Paul</b>
+    </div>
+
+    <%- include('../fragmente/header') %>
+
+    <main>
+        <!-- Etapa1.9 -->
+        <!-- EXERCITIU: produs-unic -->
+        <section class="produs-unic <%= produs.clasa_categorie %>" data-produs-curent="<%= produs.id %>">
+            <h2><%= produs.nume %></h2>
+            <div class="etichete-produs">
+                <% if (produs.este_nou) { %><span class="badge text-bg-success">NOU</span><% } %>
+                <% if (produs.este_cel_mai_ieftin) { %><span class="badge text-bg-warning">cel mai ieftin din categorie</span><% } %>
+                <% if (produs.in_oferta) { %><span class="badge text-bg-danger">ofertă -<%= ofertaCurenta.reducere %>%</span><% } %>
+            </div>
+            <!-- Etapa6.13 -->
+            <!-- EXERCITIU: bonus-imagini-multiple-produs -->
+            <div class="produs-unic-layout">
+                <div class="galerie-produs-unic">
+                    <img id="imagine-produs-curenta" src="<%= produs.imagine %>" alt="<%= produs.nume %>">
+                    <% if (produs.imagini_multiple && produs.imagini_multiple.length > 1) { %>
+                        <div class="butoane-galerie-produs btn-group btn-group-sm" role="group" aria-label="Imagini produs">
+                            <% produs.imagini_multiple.forEach(function(imagine, index) { %>
+                                <button class="btn btn-outline-primary btn-imagine-produs" type="button" data-imagine="<%= imagine %>"><%= index + 1 %></button>
+                            <% }); %>
+                        </div>
+                    <% } %>
+                </div>
+                <div>
+                    <p><%= produs.descriere %></p>
+                    <table>
+                        <tbody>
+                            <tr><th>ID</th><td><%= produs.id %></td></tr>
+                            <tr><th>Categorie</th><td><%= produs.categorie.replaceAll("_", " ") %></td></tr>
+                            <tr><th>Subcategorie</th><td><%= produs.subcategorie %></td></tr>
+                            <tr><th>Preț</th><td>
+                                <% if (produs.in_oferta) { %>
+                                    <s><%= produs.pret_numar.toFixed(2) %> lei</s>
+                                    <strong><%= produs.pret_redus.toFixed(2) %> lei</strong>
+                                <% } else { %>
+                                    <%= produs.pret_numar.toFixed(2) %> lei
+                                <% } %>
+                            </td></tr>
+                            <tr><th>Gramaj</th><td><%= produs.gramaj_ml %> ml/g</td></tr>
+                            <tr><th>Data adăugării</th><td><time datetime="<%= produs.data_iso %>"><%= produs.data_formatata %></time></td></tr>
+                            <tr><th>Intensitate</th><td><%= produs.intensitate %></td></tr>
+                            <tr><th>Ingrediente</th><td><%= produs.ingrediente_vector.join(", ") %></td></tr>
+                            <tr><th>Disponibil</th><td><%= produs.disponibil ? "da" : "nu" %></td></tr>
+                            <tr><th>Origine</th><td><%= produs.origine %></td></tr>
+                            <tr><th>Calorii</th><td><%= produs.calorii %> kcal</td></tr>
+                            <tr><th>Stoc</th><td><%= produs.stoc %> bucăți</td></tr>
+                        </tbody>
+                    </table>
+                    <!-- Etapa6.25 -->
+                    <!-- EXERCITIU: bonus-comparare-produse -->
+                    <button class="btn btn-outline-info btn-compara mt-2"
+                        type="button"
+                        data-id="<%= produs.id %>"
+                        data-nume="<%= produs.nume %>"
+                        data-pret="<%= produs.pret_numar %>"
+                        data-gramaj="<%= produs.gramaj_ml %>"
+                        data-categorie="<%= produs.categorie %>"
+                        data-subcategorie="<%= produs.subcategorie %>"
+                        data-intensitate="<%= produs.intensitate %>"
+                        title="Compară produsul">
+                        <i class="bi bi-columns-gap"></i> compară
+                    </button>
+                    <p><a href="/produse">Înapoi la produse</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Etapa6.21 -->
+        <!-- EXERCITIU: bonus-produse-similare -->
+        <% if (produseSimilare && produseSimilare.length) { %>
+            <section class="produse-similare">
+                <h2>Produse similare</h2>
+                <div class="grid-sumar-produse">
+                    <% produseSimilare.forEach(function(similar) { %>
+                        <a href="/produs/<%= similar.id %>">
+                            <img src="<%= similar.imagine %>" alt="<%= similar.nume %>">
+                            <span><%= similar.nume %></span>
+                        </a>
+                    <% }); %>
+                </div>
+            </section>
+        <% } %>
+
+        <!-- EXERCITIU: bonus-seturi-produse -->
+        <% if (seturiProdus && seturiProdus.length) { %>
+            <section class="seturi-produs">
+                <h2>Seturi care conțin produsul</h2>
+                <% seturiProdus.forEach(function(set) { %>
+                    <article class="set-card">
+                        <h3><a href="/seturi"><%= set.nume %></a></h3>
+                        <p><%= set.descriere %></p>
+                        <p>Preț set: <strong><%= set.pret_final.toFixed(2) %> lei</strong></p>
+                        <div class="produse-set">
+                            <% set.produse.forEach(function(p) { %>
+                                <a href="/produs/<%= p.id %>"><%= p.nume %></a>
+                            <% }); %>
+                        </div>
+                    </article>
+                <% }); %>
+            </section>
+        <% } %>
+    </main>
+
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

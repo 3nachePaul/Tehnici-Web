@@ -1,0 +1,340 @@
+// Task 3.1: variante-meniu
+
+$transition-speed: 0.45s;
+$transition-easing: ease;
+$menu-height: 3.75rem;
+$submenu-min-width: 11rem;
+$mobile-width: 250px;
+$nav-font: 'Inconsolata', monospace;
+
+%menu-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: $menu-height;
+    box-sizing: border-box;
+    color: var(--menu-text-color);
+    text-decoration: none;
+    font-weight: 800;
+    text-shadow: 0 0 1px var(--menu-text-shadow);
+    transition: color $transition-speed $transition-easing;
+
+    &:hover {
+        color: var(--menu-hover-text-color);
+    }
+}
+
+body {
+    --menu-bg-color: #050505;
+    --menu-text-color: #ffffff;
+    --menu-hover-text-color: #f6f100;
+    --menu-text-shadow: #2649ff;
+    --menu-submenu-bg-color: #050505;
+    --menu-submenu-border-color: #252525;
+    --hamburger-bar-color: #050505;
+    --hamburger-anim-color1: var(--menu-hover-text-color);
+    --hamburger-anim-color2: #050505;
+}
+
+/* Etapa3.4 */
+@keyframes hamburger-animation {
+    0% {
+        background-color: var(--hamburger-bar-color);
+        transform: scaleX(1);
+        opacity: 0.65;
+    }
+    50% {
+        background-color: var(--hamburger-anim-color1);
+        transform: scaleX(1.35);
+        opacity: 1;
+    }
+    100% {
+        background-color: var(--hamburger-anim-color2);
+        transform: scaleX(1);
+        opacity: 0.85;
+    }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 1rem;
+}
+
+.main-nav {
+    background-color: var(--menu-bg-color);
+    border-radius: 0;
+    box-shadow: var(--box-shadow);
+    font-family: $nav-font;
+
+    ul {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            position: relative;
+
+            > a {
+                @extend %menu-link;
+                padding: 0 1.6rem;
+                font-size: 1.25rem;
+            }
+
+            .submenu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 30;
+                display: block;
+                min-width: $submenu-min-width;
+                padding: 0;
+                background-color: var(--menu-submenu-bg-color);
+                border: 1px solid var(--menu-submenu-border-color);
+                box-shadow: var(--box-shadow);
+                transform: scale(0, 0);
+                transform-origin: top center;
+                opacity: 0;
+                visibility: hidden;
+                white-space: nowrap;
+                transition:
+                    transform $transition-speed $transition-easing,
+                    opacity $transition-speed $transition-easing,
+                    visibility $transition-speed $transition-easing;
+
+                li {
+                    width: 100%;
+
+                    a {
+                        @extend %menu-link;
+                        justify-content: flex-start;
+                        min-height: auto;
+                        padding: 0.75rem 1.2rem;
+                        font-size: 1.05rem;
+                    }
+                }
+            }
+
+            &:hover > .submenu,
+            &:focus-within > .submenu {
+                transform: scale(1, 1);
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+
+    .home-link {
+        .fa-house {
+            display: inline-block;
+            font-size: 1.25em;
+        }
+
+        /* Etapa3.3, Etapa3.4 */
+        span {
+            display: inline-block;
+            max-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            opacity: 0;
+            transition:
+                max-width $transition-speed $transition-easing,
+                opacity $transition-speed $transition-easing;
+        }
+
+        &:hover span,
+        &:focus span {
+            max-width: 7rem;
+            opacity: 1;
+        }
+    }
+}
+
+.hamburger-checkbox,
+.hamburger-label {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    .main-nav {
+        ul {
+            li {
+                > a {
+                    padding: 0 1rem;
+                    font-size: 1rem;
+
+                    > span,
+                    .link-text {
+                        display: none;
+                    }
+
+                    i {
+                        font-size: 1.45rem;
+                    }
+                }
+            }
+        }
+
+        .home-link {
+            span {
+                display: none;
+            }
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    header {
+        align-items: flex-start;
+    }
+
+    .hamburger-label {
+        display: flex;
+        flex-direction: column;
+        width: 32px;
+        height: 24px;
+        cursor: pointer;
+        z-index: 101;
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+
+        span {
+            display: block;
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            border-radius: 0;
+            background: var(--hamburger-bar-color);
+            transition: transform $transition-speed $transition-easing, opacity $transition-speed $transition-easing;
+            animation-name: hamburger-animation;
+            animation-duration: 1.5s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+        @for $i from 1 through 3 {
+            span:nth-child(#{$i}) {
+                top: #{($i - 1) * 10}px;
+                animation-delay: #{$i * 0.2}s;
+            }
+        }
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        width: $mobile-width;
+        max-width: 80vw;
+        min-height: 100vh;
+        padding-top: 3.25rem;
+        transform: translateX(-100%);
+        transition: transform $transition-speed $transition-easing;
+
+        ul {
+            flex-direction: column;
+            align-items: stretch;
+
+            li {
+                width: 100%;
+
+                > a {
+                    justify-content: center;
+                    min-height: 2.65rem;
+                    padding: 0.35rem 1.2rem;
+                    font-size: 1rem;
+
+                    > span,
+                    .link-text {
+                        display: inline;
+                    }
+                }
+
+                &:first-child > a {
+                    font-size: 0;
+
+                    i {
+                        font-size: 1.1rem;
+                    }
+
+                    span {
+                        display: none;
+                    }
+                }
+
+                .submenu {
+                    position: relative;
+                    top: auto;
+                    left: auto;
+                    width: 100%;
+                    min-width: 0;
+                    max-height: 0;
+                    overflow: hidden;
+                    border: 0;
+                    box-shadow: none;
+                    transform: none;
+                    opacity: 1;
+                    visibility: visible;
+                    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+                    -webkit-mask-size: 100% 0%;
+                    -webkit-mask-position: top;
+                    -webkit-mask-repeat: no-repeat;
+                    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+                    mask-size: 100% 0%;
+                    mask-position: top;
+                    mask-repeat: no-repeat;
+                    transition:
+                        max-height 0.55s $transition-easing,
+                        -webkit-mask-size 0.55s $transition-easing,
+                        mask-size 0.55s $transition-easing;
+
+                    li a {
+                        justify-content: center;
+                        padding: 0.65rem 1rem;
+                    }
+                }
+
+                &:hover > .submenu,
+                &:focus-within > .submenu {
+                    max-height: 18rem;
+                    -webkit-mask-size: 100% 180%;
+                    mask-size: 100% 180%;
+                }
+            }
+        }
+    }
+
+    .hamburger-checkbox:checked {
+        ~ .hamburger-label {
+            span {
+                animation: none;
+                background: var(--menu-text-color);
+            }
+
+            span:nth-child(1) {
+                transform: rotate(45deg) translate(7px, 7px);
+            }
+
+            span:nth-child(2) {
+                opacity: 0;
+            }
+
+            span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+
+        ~ .main-nav {
+            transform: translateX(0);
+        }
+    }
+}

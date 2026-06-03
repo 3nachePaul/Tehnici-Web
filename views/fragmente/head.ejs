@@ -1,13 +1,51 @@
+<!-- Etapa0.2, Etapa0.5, Etapa1.2, Etapa1.3, Etapa4.4, Etapa4.5 -->
+<!-- EXERCITIU: meta-seo -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="Enache Paul" content="Cafenea">
-<meta name="keywords" content="web, project, 2025, techniques, coffee, cafe, bar, sweets, drinks, food, ">
-<meta name="description" content="A web project for 2025 showcasing various techniques. The website is about a coffee shop that serves drinks, sweets and food.">
-<title>Web Project 2025</title>
-<link rel="icon" type="image/png" href="/resurse/ico/favicon-96x96.png" sizes="96x96" />
+<meta name="author" content="Enache Paul">
+<meta name="keywords" content="cafenea, coffee, cafe, espresso, specialty coffee, bauturi, dulciuri, mancare, latte, cappuccino">
+<meta name="description" content="Our Coffee Shop - o cafenea artizanala cu cele mai bune soiuri de cafea specialty, bauturi si dulciuri preparate cu ingrediente de calitate.">
+<title>Our Coffee Shop</title>
+<!-- Etapa1.4 -->
+<!-- EXERCITIU: favicon -->
+<link rel="icon" type="image/png" href="/resurse/ImaginiGenerale/favicon_tehnci_web/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/resurse/ImaginiGenerale/favicon_tehnci_web/favicon.svg" />
+<link rel="shortcut icon" href="/resurse/ImaginiGenerale/favicon_tehnci_web/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/resurse/ImaginiGenerale/favicon_tehnci_web/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Our Coffee Shop" />
+<meta name="msapplication-TileColor" content="#6F4E37" />
+<link rel="manifest" href="/resurse/ImaginiGenerale/favicon_tehnci_web/site.webmanifest" />
+<!-- Etapa4.7, Etapa5.3 -->
+<!-- EXERCITIU: node-ejs, bootstrap-custom, fisiere-css-generale -->
+<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/bootstrap-icons/bootstrap-icons.css">
 <link rel="stylesheet" href="/css/grid.css">
+<link rel="stylesheet" href="/css/table.css">
+<link rel="stylesheet" href="/css/video.css?v=3">
+<link rel="stylesheet" href="/css/arrow.css">
+<link rel="stylesheet" href="/css/tabs.css">
+<link rel="stylesheet" href="/css/galerie-statica.css?v=2">
+<link rel="stylesheet" href="/css/galerie-animata.css<%= typeof galerieAnimata !== "undefined" && galerieAnimata ? "?v=" + galerieAnimata.versiune : "" %>">
+<link rel="stylesheet" href="/css/produse.css">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/menu.css">
+<!-- EXTRA-STILIZARE -->
+<link rel="stylesheet" href="/css/extra-style.css" media="screen">
+<!-- EXERCITIU: css-printare -->
 <link rel="stylesheet" href="/css/print.css" media="print">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Etapa2.5, Etapa3.2, Etapa5.3 -->
+<!-- EXERCITIU: iconuri-font-extern -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+<!-- EXERCITIU: iconuri Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script>
+    window.temaServer = "<%= typeof utilizator !== 'undefined' && utilizator ? utilizator.tema_site : '' %>";
+</script>
+<script src="/js/tema.js" defer></script>
+<script src="/js/orar.js" defer></script>
+<script src="/js/comparare.js" defer></script>
+<script src="/js/oferte.js" defer></script>
+<script src="/bootstrap-js/bootstrap.bundle.min.js" defer></script>
+<script src="/js/cookies-banner.js" defer></script>

@@ -1,0 +1,14 @@
+<!-- Etapa5.5 -->
+<% if (typeof galerieAnimata !== "undefined" && galerieAnimata && galerieAnimata.imagini && galerieAnimata.imagini.length > 1) { %>
+<!-- EXERCITIU: galerie-animata -->
+<section id="galerie-animata" class="galerie-animata">
+    <h2>Galerie animată</h2>
+    <div class="galerie-animata-cadru" style="--prima-imagine: url('<%= galerieAnimata.imagini[0].cale_mare %>');">
+        <% galerieAnimata.imagini.forEach(function(imagine) { %>
+            <div class="galerie-animata-slide">
+                <img src="<%= imagine.cale_mare %>" alt="<%= imagine.alt || imagine.nume %>" title="<%= imagine.descriere %>">
+            </div>
+        <% }); %>
+    </div>
+</section>
+<% } %>

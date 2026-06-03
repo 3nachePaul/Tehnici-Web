@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Produse - Our Coffee Shop</title>
+    <script src="/js/produse.js" defer></script>
+</head>
+<body>
+    <div class="watermark">
+        <b>Enache<br>Paul</b>
+    </div>
+
+    <%- include('../fragmente/header') %>
+
+    <main>
+        <!-- Etapa0.3, Etapa6.2 -->
+        <!-- EXERCITIU: format-entitati -->
+        <section id="pagina-produse">
+            <h2>Produse</h2>
+            <% if (categorieSelectata) { %>
+                <p>Categorie selectată: <strong><%= categorieSelectata.replaceAll("_", " ") %></strong></p>
+            <% } %>
+
+            <!-- Etapa6.3, Etapa6.5 -->
+            <!-- EXERCITIU: filtre-sortare-produse -->
+            <!-- EXERCITIU: stilizare-inputuri -->
+            <section id="filtre-produse">
+                <h3>Filtrare și sortare</h3>
+                <p id="mesaj-validare-produse" class="mesaj-validare" aria-live="polite"></p>
+
+                <!-- Etapa6.20 -->
+                <!-- EXERCITIU: bonus-numar-produse -->
+                <p id="numar-produse-afisate" class="badge text-bg-primary">Produse afișate: <%= produse.length %></p>
+
+                <!-- Etapa6.3 -->
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <label class="form-label" for="filtru-nume">Nume produs</label>
+                        <input class="form-control form-control-sm" id="filtru-nume" type="text" placeholder="ex: latte">
+                    </div>
+
+                    <!-- Etapa6.3 -->
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <label class="form-label" for="filtru-gramaj">Gramaj minim</label>
+                        <div class="range-filtru">
+                            <span><%= filtre.gramajMin %></span>
+                            <input class="form-range" id="filtru-gramaj" type="range" min="<%= filtre.gramajMin %>" max="<%= filtre.gramajMax %>" value="<%= filtre.gramajMin %>" step="10">
+                            <span><%= filtre.gramajMax %> (<output id="valoare-gramaj"><%= filtre.gramajMin %></output>)</span>
+                        </div>
+                    </div>
+
+                    <!-- Etapa6.3 -->
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <label class="form-label" for="filtru-origine">Origine</label>
+                        <input class="form-control form-control-sm" id="filtru-origine" list="lista-origini" placeholder="orice origine">
+                        <datalist id="lista-origini">
+                            <% filtre.origini.forEach(function(origine) { %>
+                                <option value="<%= origine %>"></option>
+                            <% }); %>
+                        </datalist>
+                    </div>
+
+                    <fieldset class="col-12 col-md-6 col-xl-4">
+                        <legend class="col-form-label pt-0">Disponibil</legend>
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Disponibilitate">
+                            <input class="btn-check" type="radio" name="filtru-disponibil" id="disp-toate" value="toate" checked>
+                            <label class="btn btn-outline-primary" for="disp-toate">toate</label>
+                            <input class="btn-check" type="radio" name="filtru-disponibil" id="disp-da" value="true">
+                            <label class="btn btn-outline-success" for="disp-da">da</label>
+                            <input class="btn-check" type="radio" name="filtru-disponibil" id="disp-nu" value="false">
+                            <label class="btn btn-outline-secondary" for="disp-nu">nu</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="col-12 col-md-6 col-xl-4">
+                        <legend class="col-form-label pt-0">Intensitate</legend>
+                        <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="Intensitate">
+                            <% filtre.intensitati.forEach(function(intensitate) { %>
+                                <input class="btn-check" type="checkbox" name="filtru-intensitate" id="intensitate-<%= intensitate %>" value="<%= intensitate %>">
+                                <label class="btn btn-outline-warning" for="intensitate-<%= intensitate %>"><%= intensitate %></label>
+                            <% }); %>
+                        </div>
+                    </fieldset>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <label class="form-label" for="filtru-subcategorie">Subcategorie</label>
+                        <select class="form-select form-select-sm" id="filtru-subcategorie">
+                            <option value="">oricare</option>
+                            <% filtre.subcategorii.forEach(function(subcategorie) { %>
+                                <option value="<%= subcategorie %>"><%= subcategorie %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="filtru-ingrediente">Ingrediente</label>
+                        <select class="form-select form-select-sm" id="filtru-ingrediente" multiple size="5">
+                            <% filtre.ingrediente.forEach(function(ingredient) { %>
+                                <option value="<%= ingredient %>"><%= ingredient %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+
+                    <!-- Etapa6.3 -->
+                    <div class="col-12 col-md-6">
+                        <div class="form-floating">
+                            <textarea class="form-control" id="filtru-descriere" rows="3" placeholder="ex: cremos"></textarea>
+                            <label for="filtru-descriere">Text în descriere</label>
+                            <div class="invalid-feedback">Descrierea nu poate conține caracterele &lt; sau &gt;.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa6.3 -->
+                <div class="butoane-produse d-flex flex-wrap gap-2 mt-3">
+                    <div class="form-check salveaza-filtrare">
+                        <input class="form-check-input" type="checkbox" id="salveaza-filtrare">
+                        <label class="form-check-label" for="salveaza-filtrare">salveaza filtrare</label>
+                    </div>
+                    <!-- Etapa6.12 -->
+                    <label class="form-label mb-0" for="sort-cheie-1">Cheie 1</label>
+                    <select class="form-select form-select-sm sort-select" id="sort-cheie-1">
+                        <option value="raport">raport gramaj/preț</option>
+                        <option value="subcategorie">subcategorie</option>
+                        <option value="pret">preț</option>
+                        <option value="nume">nume</option>
+                        <option value="gramaj">gramaj</option>
+                    </select>
+                    <label class="form-label mb-0" for="sort-cheie-2">Cheie 2</label>
+                    <select class="form-select form-select-sm sort-select" id="sort-cheie-2">
+                        <option value="subcategorie">subcategorie</option>
+                        <option value="raport">raport gramaj/preț</option>
+                        <option value="pret">preț</option>
+                        <option value="nume">nume</option>
+                        <option value="gramaj">gramaj</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm" id="btn-filtreaza" type="button"><i class="bi bi-funnel"></i><span class="btn-text"> filtreaza</span></button>
+                    <button class="btn btn-outline-secondary btn-sm" id="btn-filtreaza-server" type="button"><i class="bi bi-cloud-arrow-down"></i><span class="btn-text"> filtrează server</span></button>
+                    <button class="btn btn-secondary btn-sm" id="btn-sort-asc" type="button"><i class="bi bi-sort-up"></i><span class="btn-text"> sortare ascendentă</span></button>
+                    <button class="btn btn-secondary btn-sm" id="btn-sort-desc" type="button"><i class="bi bi-sort-down"></i><span class="btn-text"> sortare descendentă</span></button>
+                    <button class="btn btn-warning btn-sm" id="btn-calculeaza" type="button"><i class="bi bi-calculator"></i><span class="btn-text"> calculează media prețurilor</span></button>
+                    <button class="btn btn-outline-primary btn-sm" id="btn-reseteaza" type="button"><i class="bi bi-arrow-counterclockwise"></i><span class="btn-text"> resetează</span></button>
+                </div>
+            </section>
+
+            <!-- Etapa6.7 -->
+            <!-- EXERCITIU: bonus-fara-produse -->
+            <p id="mesaj-fara-produse" class="alert alert-warning" hidden>Nu există produse conform filtrării curente.</p>
+            <section id="lista-produse">
+                <% if (!produse.length) { %>
+                    <p>Nu există produse pentru categoria cerută sau baza de date nu este disponibilă.</p>
+                <% } %>
+                <% produse.forEach(function(produs) { %>
+                    <!-- EXERCITIU: format-card-produs -->
+                    <article id="elem_<%= produs.id %>" class="produs-card <%= produs.clasa_categorie %>"
+                        data-id="<%= produs.id %>"
+                        data-nume="<%= produs.nume.toLowerCase() %>"
+                        data-pret="<%= produs.pret_numar %>"
+                        data-gramaj="<%= produs.gramaj_ml %>"
+                        data-subcategorie="<%= produs.subcategorie %>"
+                        data-intensitate="<%= produs.intensitate %>"
+                        data-ingrediente="<%= produs.ingrediente_vector.join('|') %>"
+                        data-disponibil="<%= produs.disponibil %>"
+                        data-origine="<%= produs.origine %>"
+                        data-descriere="<%= produs.descriere.toLowerCase() %>"
+                        data-categorie="<%= produs.categorie %>"
+                        data-imagine="<%= produs.imagine %>"
+                        data-date="<%= produs.data_formatata %>">
+                        <div class="produs-info">
+                            <!-- Etapa6.10, Etapa6.25 -->
+                            <!-- EXERCITIU: bonus-actiuni-produs -->
+                            <div class="actiuni-produs btn-group btn-group-sm" role="group" aria-label="Acțiuni produs">
+                                <button class="btn btn-outline-success btn-pastreaza" type="button" title="Păstrează produsul la filtrare"><i class="bi bi-pin-angle"></i></button>
+                                <button class="btn btn-outline-warning btn-ascunde-temporar" type="button" title="Ascunde temporar produsul"><i class="bi bi-eye-slash"></i></button>
+                                <button class="btn btn-outline-danger btn-ascunde-sesiune" type="button" title="Ascunde produsul în acest tab"><i class="bi bi-x-octagon"></i></button>
+                                <button class="btn btn-outline-info btn-compara" type="button" title="Compară produsul"><i class="bi bi-columns-gap"></i></button>
+                            </div>
+                            <h3><a href="/produs/<%= produs.id %>"><%= produs.nume %></a></h3>
+                            <!-- Etapa6.19 -->
+                            <!-- EXERCITIU: bonus-produse-noi-oferte-ieftin -->
+                            <div class="etichete-produs">
+                                <% if (produs.este_nou) { %><span class="badge text-bg-success">NOU</span><% } %>
+                                <% if (produs.este_cel_mai_ieftin) { %><span class="badge text-bg-warning">cel mai ieftin din categorie</span><% } %>
+                                <% if (produs.in_oferta) { %><span class="badge text-bg-danger">ofertă -<%= ofertaCurenta.reducere %>%</span><% } %>
+                            </div>
+                            <!-- Etapa5.4 -->
+                            <div class="produs-date">
+                                <table>
+                                    <tbody>
+                                        <tr><th>Gramaj</th><td><%= produs.gramaj_ml %> ml/g</td></tr>
+                                        <tr><th>Intensitate</th><td><%= produs.intensitate %></td></tr>
+                                        <tr><th>Ingrediente</th><td><%= produs.ingrediente_vector.join(", ") %></td></tr>
+                                        <tr><th>Data adăugării</th><td><time datetime="<%= produs.data_iso %>"><%= produs.data_formatata %></time></td></tr>
+                                        <tr><th>Disponibil</th><td><%= produs.disponibil ? "da" : "nu" %></td></tr>
+                                    </tbody>
+                                </table>
+                                <a href="/produs/<%= produs.id %>" class="produs-imagine-link">
+                                    <img src="<%= produs.imagine %>" alt="<%= produs.nume %>">
+                                </a>
+                            </div>
+                            <!-- Etapa7.1 -->
+                            <!-- EXERCITIU: bootstrap_js_ -->
+                            <div class="accordion accordion-produs" id="accordion-produs-<%= produs.id %>" data-accordion-produs="<%= produs.id %>">
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header" id="heading-produs-<%= produs.id %>">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-produs-<%= produs.id %>" aria-expanded="false" aria-controls="collapse-produs-<%= produs.id %>">
+                                            Descriere si detalii
+                                        </button>
+                                    </h4>
+                                    <div id="collapse-produs-<%= produs.id %>" class="accordion-collapse collapse" aria-labelledby="heading-produs-<%= produs.id %>">
+                                        <div class="accordion-body">
+                                            <p><%= produs.descriere %></p>
+                                            <p>Origine: <strong><%= produs.origine %></strong></p>
+                                            <p>Stoc: <strong><%= produs.stoc %> bucăți</strong></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p>Categorie: <strong><%= produs.categorie.replaceAll("_", " ") %></strong></p>
+                            <p class="produs-pret">Preț:
+                                <% if (produs.in_oferta) { %>
+                                    <s><%= produs.pret_numar.toFixed(2) %> lei</s>
+                                    <strong><%= produs.pret_redus.toFixed(2) %> lei</strong>
+                                <% } else { %>
+                                    <strong><%= produs.pret_numar.toFixed(2) %> lei</strong>
+                                <% } %>
+                            </p>
+                        </div>
+                    </article>
+                <% }); %>
+            </section>
+            <!-- Etapa6.9 -->
+            <!-- EXERCITIU: bonus-paginare -->
+            <nav id="paginare-produse" class="paginare-produse" aria-label="Paginare produse"></nav>
+        </section>
+    </main>
+
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

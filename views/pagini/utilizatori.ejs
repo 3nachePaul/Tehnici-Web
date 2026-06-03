@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Utilizatori - Our Coffee Shop</title>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    <main>
+        <!-- Etapa8.1 -->
+        <!-- EXERCITIU: sistem_utilizatori-admin-utilizatori -->
+        <section>
+            <h2>Utilizatori</h2>
+            <table class="table table-striped table-hover table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr><th>Username</th><th>Nume complet</th><th>Ocupatie</th><th>Rol</th><th>Actiuni</th></tr>
+                </thead>
+                <tbody>
+                    <% utilizatori.forEach(function(u) { %>
+                        <tr>
+                            <td><%= u.username %></td>
+                            <td><%= u.nume %> <%= u.prenume %></td>
+                            <td><%= u.ocupatie || '-' %></td>
+                            <td><%= u.rol %></td>
+                            <td>
+                                <form method="post" action="/admin/resetare-parola-utilizator">
+                                    <input type="hidden" name="id_utilizator" value="<%= u.id %>">
+                                    <button class="btn btn-sm btn-warning" type="submit">resetează parolă utilizator</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

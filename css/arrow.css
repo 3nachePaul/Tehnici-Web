@@ -1,55 +1,77 @@
-#link-top{
-  position:fixed;
-  bottom:0.3em;
-  opacity:0.5;
-  right:0.3em !important;
-  width:3rem;
-  border-style: dashed;
-  box-sizing: border-box;
-  height:3rem;
-  line-height:3rem;
-  text-align:center;
-  border-radius:50%;
-  background: radial-gradient(circle at center, var(--beige) 40%, var(--warm-orange) 60%);
-  background-clip: content-box;
-  box-shadow:var(--coffee-brown);
-  overflow: hidden;
-  z-index: 0;
-  transition: opacity 2s ease,background-color 2s ease, transform 2s ease; 
+/* Etapa2.8 */
+/* EXERCITIU: link-top */
+
+#link-top-wrapper {
+    position: fixed;
+    right: 1.75rem;
+    bottom: 1.75rem;
+    width: 76px;
+    height: 86px;
+    z-index: 1000;
+    pointer-events: none;
 }
 
-#link-top p {
-  text-decoration: none;
-  color: black;
-  font-size: 1.5em;
-  font-weight: bold;
-  display: block;
-  height: 100%;
-  width: 100%;
-  position: relative;
-  margin: 0 !important;
-  z-index: 1;
-  transition: opacity 2s ease,background-color 2s ease, transform 0.3s ease;
+#link-top {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    width: 52px;
+    height: 52px;
+    box-sizing: border-box;
+    border: 3px solid #9a9a9a;
+    border-radius: 0;
+    background-color: rgba(245, 245, 245, 0.62);
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.68;
+    transition: opacity 0.7s ease, background-color 0.7s ease, border-color 0.7s ease;
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: none;
 }
 
-#link-top:hover p {
-  opacity: 1;
-  transform: rotate(-120deg);
-  transition: transform 2s ease,background-color 2s ease, opacity 2s ease;
+#con {
+    width: 30px;
+    height: 34px;
+    background-color: rgba(210, 210, 210, 0.8);
+    clip-path: polygon(50% 0%, 100% 74%, 88% 88%, 70% 97%, 50% 100%, 30% 97%, 12% 88%, 0% 74%);
+    transform: rotate(-45deg);
+    transition: background-color 0.7s ease;
 }
 
-#link-top:hover{
-  opacity:1;
-  transform: rotate(120deg);
-  transition: transform 2s ease,background-color 2s ease, opacity 2s ease;
+#link-top:hover {
+    opacity: 1;
+    border-color: #7d7d7d;
+    background-color: rgba(245, 245, 245, 0.78);
 }
 
-#link-top:not(:hover) {
-  transform: rotate(0deg);
-  transition: transform 2s ease,background-color 2s ease, opacity 2s ease;
+#link-top:hover #con {
+    background-color: rgba(175, 175, 175, 0.95);
 }
 
-#link-top:not(:hover) p {
-  transform: rotate(0deg);
-  transition: transform 2s ease,background-color 2s ease, opacity 2s ease;
+#link-top-tooltip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    box-sizing: border-box;
+    min-width: 112px;
+    padding: 3px 9px 4px;
+    border: 1px solid #777;
+    border-radius: 0;
+    background-color: #fff;
+    color: #111;
+    font: 1rem/1.15 'Inconsolata', monospace;
+    text-align: left;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+    box-shadow: none;
+}
+
+#link-top:hover ~ #link-top-tooltip {
+    opacity: 1;
 }

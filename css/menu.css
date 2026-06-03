@@ -1,217 +1,290 @@
-/* Variabile CSS pentru tema cromatica */
-body {
-  --menu-bg-color: #f0f0f0;
-  --menu-text-color: var(--coffee-brown, #6F4E37);
-  --menu-hover-bg: var(--beige, #D2B48C);
-  --submenu-gradient-start: white;
-  --submenu-gradient-end: black;
-  --hamburger-bar-color: var(--coffee-brown, #6F4E37);
-  --hamburger-anim-color1: var(--warm-orange, #FF8C42);
-  --hamburger-anim-color2: var(--dark-green, #556B2F);
+/* Etapa3.1, Etapa3.5 */
+/* EXERCITIU: variante-meniu */
+.main-nav ul li .submenu li a, .main-nav ul li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.75rem;
+  box-sizing: border-box;
+  color: var(--menu-text-color);
+  text-decoration: none;
+  font-weight: 800;
+  text-shadow: 0 0 1px var(--menu-text-shadow);
+  transition: color 0.45s ease;
+}
+.main-nav ul li .submenu li a:hover, .main-nav ul li > a:hover {
+  color: var(--menu-hover-text-color);
 }
 
-/* Bonus2 etapa 3: Animatia pentru barele hamburger-ului */
+body {
+  --menu-bg-color: #050505;
+  --menu-text-color: #ffffff;
+  --menu-hover-text-color: #f6f100;
+  --menu-text-shadow: #2649ff;
+  --menu-submenu-bg-color: #050505;
+  --menu-submenu-border-color: #252525;
+  --hamburger-bar-color: #050505;
+  --hamburger-anim-color1: var(--menu-hover-text-color);
+  --hamburger-anim-color2: #050505;
+}
+
+/* Etapa3.4 */
 @keyframes hamburger-animation {
   0% {
     background-color: var(--hamburger-bar-color);
     transform: scaleX(1);
-    opacity: 0.5;
+    opacity: 0.65;
   }
   50% {
     background-color: var(--hamburger-anim-color1);
-    transform: scaleX(1.5) rotate(180deg);
+    transform: scaleX(1.35);
     opacity: 1;
   }
   100% {
     background-color: var(--hamburger-anim-color2);
-    transform: scaleX(1) rotate(360deg);
-    opacity: 0.8;
+    transform: scaleX(1);
+    opacity: 0.85;
   }
 }
-
-/* CORECTIE: Asiguram ca header-ul se comporta corect */
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    position: relative; /* Necesar pentru pozitionarea hamburger-ului */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  position: relative;
+  padding: 1rem;
 }
 
-/* Stil de baza pentru navigare */
 .main-nav {
   background-color: var(--menu-bg-color);
-  padding: 0.5rem 1rem;
+  border-radius: 0;
   box-shadow: var(--box-shadow);
-  border-radius: var(--border-radius);
   font-family: "Inconsolata", monospace;
+  flex: 1 1 520px;
 }
 .main-nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex; /* CORECTIE: Asiguram display flex pentru meniul orizontal */
+  display: flex;
+  align-items: stretch;
   justify-content: center;
-  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .main-nav ul li {
   position: relative;
 }
-.main-nav ul li a {
-  display: block;
-  padding: 0.8rem 1.2rem;
-  text-decoration: none;
-  color: var(--menu-text-color);
-  font-size: 1.2rem;
-  font-weight: bold;
-  transition: font-size 0.4s ease-in-out;
-}
-.main-nav ul li a .fa-house {
-  display: none;
-}
-.main-nav ul li:hover > a {
-  font-size: 1.4rem;
+.main-nav ul li > a {
+  padding: 0 1.6rem;
+  font-size: 1.25rem;
 }
 .main-nav ul li .submenu {
-  display: block;
   position: absolute;
   top: 100%;
   left: 0;
-  background-color: var(--menu-hover-bg);
+  z-index: 30;
+  display: block;
+  min-width: 11rem;
   padding: 0;
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  background-color: var(--menu-submenu-bg-color);
+  border: 1px solid var(--menu-submenu-border-color);
   box-shadow: var(--box-shadow);
-  transform: scaleY(0);
-  transform-origin: top;
+  transform: scale(0, 0);
+  transform-origin: top center;
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
-  min-width: 100%;
   white-space: nowrap;
-  z-index: 10; /* Asiguram ca submeniul apare peste alte elemente */
+  transition: transform 0.45s ease, opacity 0.45s ease, visibility 0.45s ease;
+}
+.main-nav ul li .submenu li {
+  width: 100%;
 }
 .main-nav ul li .submenu li a {
-  font-size: 1rem;
-  padding: 0.7rem 1.5rem;
-  position: relative;
-  overflow: hidden;
+  justify-content: flex-start;
+  min-height: auto;
+  padding: 0.75rem 1.2rem;
+  font-size: 1.05rem;
 }
-.main-nav ul li .submenu li a::before, .main-nav ul li .submenu li a::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(var(--submenu-gradient-start), var(--submenu-gradient-end));
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.4s ease-in-out;
-}
-.main-nav ul li .submenu li a::before {
-  left: 0;
-}
-.main-nav ul li .submenu li a::after {
-  right: 0;
-}
-.main-nav ul li .submenu li:hover a::before, .main-nav ul li .submenu li:hover a::after {
-  transform: scaleY(1);
-  transform-origin: top;
-}
-.main-nav ul li:hover > .submenu {
-  transform: scaleY(1);
+.main-nav ul li:hover > .submenu, .main-nav ul li:focus-within > .submenu {
+  transform: scale(1, 1);
   opacity: 1;
   visibility: visible;
 }
+.main-nav .home-link .fa-house {
+  display: inline-block;
+  font-size: 1.25em;
+}
+.main-nav .home-link {
+  /* Etapa3.3, Etapa3.4 */
+}
+.main-nav .home-link span {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.45s ease, opacity 0.45s ease;
+}
+.main-nav .home-link:hover span, .main-nav .home-link:focus span {
+  max-width: 7rem;
+  opacity: 1;
+}
 
-.hamburger-checkbox, .hamburger-label {
+.hamburger-checkbox,
+.hamburger-label {
   display: none;
 }
 
-/* Stiluri pentru ecrane medii */
 @media (max-width: 1199px) {
-  .main-nav ul li a {
+  header {
+    justify-content: flex-start;
+  }
+  .main-nav {
+    flex: 1 1 260px;
+  }
+  .main-nav ul li > a {
+    padding: 0 1rem;
     font-size: 1rem;
-    padding: 0.7rem 1rem;
   }
-  .main-nav ul li:hover > a {
-    font-size: 1.1rem;
-  }
-  .home-link span {
+  .main-nav ul li > a > span,
+  .main-nav ul li > a .link-text {
     display: none;
   }
-  .home-link .fa-house {
-    display: inline;
-    font-size: 1.5rem;
+  .main-nav ul li > a i {
+    font-size: 1.45rem;
+  }
+  .main-nav .home-link span {
+    display: none;
   }
 }
-
-/* Stiluri pentru ecrane mici (cu bonusuri) */
 @media (max-width: 767px) {
-  .main-nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 250px;
-    height: 100%;
-    background-color: var(--menu-bg-color);
-    transform: translateX(100%);
-    transition: transform 0.4s ease-in-out;
-    z-index: 100;
+  header {
+    flex-direction: column;
+    align-items: stretch;
+    padding-left: 3.4rem;
   }
-  .main-nav ul {
-    flex-direction: column; /* Meniul devine vertical */
-    padding-top: 5rem;
-    align-items: flex-start;
-  }
-
   .hamburger-label {
     display: flex;
     flex-direction: column;
-    width: 30px;
-    height: 21px;
+    width: 32px;
+    height: 24px;
     cursor: pointer;
     z-index: 101;
-    position: relative;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
   }
   .hamburger-label span {
     display: block;
     position: absolute;
     left: 0;
     width: 100%;
-    height: 3px;
+    height: 4px;
+    border-radius: 0;
     background: var(--hamburger-bar-color);
-    border-radius: 10px;
-    transition: all 0.4s ease-in-out;
+    transition: transform 0.45s ease, opacity 0.45s ease;
     animation-name: hamburger-animation;
     animation-duration: 1.5s;
     animation-iteration-count: infinite;
     animation-direction: alternate;
   }
-  .hamburger-label span:nth-child(1) { top: 0; }
-  .hamburger-label span:nth-child(2) { top: 9px; }
-  .hamburger-label span:nth-child(3) { top: 18px; }
-
-  .hamburger-label span:nth-child(1) { animation-delay: 0.2s; }
-  .hamburger-label span:nth-child(2) { animation-delay: 0.4s; }
-  .hamburger-label span:nth-child(3) { animation-delay: 0.6s; }
-
-  .hamburger-checkbox:checked ~ .hamburger-label span { animation: none; }
-  .hamburger-checkbox:checked ~ .hamburger-label span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-  .hamburger-checkbox:checked ~ .hamburger-label span:nth-child(2) { opacity: 0; }
-  .hamburger-checkbox:checked ~ .hamburger-label span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
-  .hamburger-checkbox:checked ~ .main-nav { transform: translateX(0); }
-
-  .main-nav ul li .submenu {
-    position: relative;
+  .hamburger-label span:nth-child(1) {
+    top: 0px;
+    animation-delay: 0.2s;
+  }
+  .hamburger-label span:nth-child(2) {
+    top: 10px;
+    animation-delay: 0.4s;
+  }
+  .hamburger-label span:nth-child(3) {
+    top: 20px;
+    animation-delay: 0.6s;
+  }
+  .main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 250px;
+    max-width: 80vw;
+    min-height: 100vh;
+    padding-top: 3.25rem;
+    transform: translateX(-100%);
+    transition: transform 0.45s ease;
+  }
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .main-nav ul li {
     width: 100%;
-    box-shadow: none;
-    border-radius: 0;
-    transform: scaleX(0);
-    transform-origin: left;
+  }
+  .main-nav ul li > a {
+    justify-content: center;
+    min-height: 2.65rem;
+    padding: 0.35rem 1.2rem;
+    font-size: 1rem;
+  }
+  .main-nav ul li > a > span,
+  .main-nav ul li > a .link-text {
+    display: inline;
+  }
+  .main-nav ul li:first-child > a {
+    font-size: 0;
+  }
+  .main-nav ul li:first-child > a i {
+    font-size: 1.1rem;
+  }
+  .main-nav ul li:first-child > a span {
     display: none;
   }
-  .main-nav ul li:hover > .submenu {
-    transform: scaleX(1);
-    display: block;
+  .main-nav ul li .submenu {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    min-width: 0;
+    max-height: 0;
+    overflow: hidden;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    -webkit-mask-size: 100% 0%;
+    -webkit-mask-position: top;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    mask-size: 100% 0%;
+    mask-position: top;
+    mask-repeat: no-repeat;
+    transition: max-height 0.55s ease, -webkit-mask-size 0.55s ease, mask-size 0.55s ease;
+  }
+  .main-nav ul li .submenu li a {
+    justify-content: center;
+    padding: 0.65rem 1rem;
+  }
+  .main-nav ul li:hover > .submenu, .main-nav ul li:focus-within > .submenu {
+    max-height: 18rem;
+    -webkit-mask-size: 100% 180%;
+    mask-size: 100% 180%;
+  }
+  .hamburger-checkbox:checked ~ .hamburger-label span {
+    animation: none;
+    background: var(--menu-text-color);
+  }
+  .hamburger-checkbox:checked ~ .hamburger-label span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+  }
+  .hamburger-checkbox:checked ~ .hamburger-label span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-checkbox:checked ~ .hamburger-label span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+  .hamburger-checkbox:checked ~ .main-nav {
+    transform: translateX(0);
   }
 }

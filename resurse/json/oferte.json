@@ -1,0 +1,52 @@
+{
+    "oferte": [
+        {
+            "categorie": "desert",
+            "data-incepere": "2026-06-03T12:07:14.826Z",
+            "data-finalizare": "2026-06-03T12:09:14.826Z",
+            "reducere": 35
+        },
+        {
+            "categorie": "cafea",
+            "data-incepere": "2026-06-03T12:04:14.855Z",
+            "data-finalizare": "2026-06-03T12:06:14.855Z",
+            "reducere": 10
+        },
+        {
+            "categorie": "bautura_rece",
+            "data-incepere": "2026-06-03T12:01:20.189Z",
+            "data-finalizare": "2026-06-03T12:03:20.189Z",
+            "reducere": 45
+        },
+        {
+            "categorie": "patiserie",
+            "data-incepere": "2026-06-03T11:59:19.568Z",
+            "data-finalizare": "2026-06-03T12:01:19.568Z",
+            "reducere": 25
+        },
+        {
+            "categorie": "ceai",
+            "data-incepere": "2026-06-03T11:57:16.796Z",
+            "data-finalizare": "2026-06-03T11:59:16.796Z",
+            "reducere": 35
+        },
+        {
+            "categorie": "cafea",
+            "data-incepere": "2026-06-03T11:55:15.813Z",
+            "data-finalizare": "2026-06-03T11:57:15.813Z",
+            "reducere": 45
+        },
+        {
+            "categorie": "desert",
+            "data-incepere": "2026-06-03T11:53:14.743Z",
+            "data-finalizare": "2026-06-03T11:55:14.743Z",
+            "reducere": 20
+        },
+        {
+            "categorie": "bautura_rece",
+            "data-incepere": "2026-06-03T11:50:16.748Z",
+            "data-finalizare": "2026-06-03T11:52:16.748Z",
+            "reducere": 25
+        }
+    ]
+}

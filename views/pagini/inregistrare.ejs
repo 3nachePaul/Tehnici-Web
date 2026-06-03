@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Inregistrare - Our Coffee Shop</title>
+    <script src="/js/utilizatori.js" defer></script>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    <main>
+        <!-- Etapa8.1 -->
+        <!-- EXERCITIU: sistem_utilizatori-inregistrare -->
+        <section class="panou-formular-utilizator">
+            <h2>Inregistrare utilizator</h2>
+            <% if (erori && erori.length) { %>
+                <div class="alert alert-danger"><%= erori.join(" ") %></div>
+            <% } %>
+            <% if (sugestii && sugestii.length) { %>
+                <div class="alert alert-info">Sugestii username: <%= sugestii.join(", ") %></div>
+            <% } %>
+            <p id="mesaj-validare-inregistrare" class="mesaj-validare" aria-live="polite"></p>
+            <form id="formular-inregistrare" method="post" action="/inregistrare" enctype="multipart/form-data" class="formular-utilizator">
+                <label>Nume<input class="form-control" name="nume" required value="<%= valori.nume || '' %>"></label>
+                <label>Prenume<input class="form-control" name="prenume" required value="<%= valori.prenume || '' %>"></label>
+                <label>Username <small>maxim 10 caractere, incepe cu litera, ultimele 4 caractere sunt cifre</small><input class="form-control" name="username" required maxlength="10" pattern="[A-Za-z][A-Za-z0-9_]{0,5}[0-9]{4}" value="<%= valori.username || '' %>"></label>
+                <label>E-mail<input class="form-control" type="email" name="email" required value="<%= valori.email || '' %>"></label>
+                <label>Parola<input class="form-control" type="password" name="parola" required></label>
+                <label>Reintroducere parola<input class="form-control" type="password" name="reparola" required></label>
+                <label>Data nasterii<input class="form-control" type="date" name="data_nasterii" value="<%= valori.data_nasterii || '' %>"></label>
+                <label>Culoare chat<input class="form-control form-control-color" type="color" name="culoare_chat" value="<%= valori.culoare_chat || '#000000' %>"></label>
+                <fieldset>
+                    <legend>Preferinta tema</legend>
+                    <label><input type="radio" name="tema_site" value="light" <%= !valori.tema_site || valori.tema_site === 'light' ? 'checked' : '' %>> light</label>
+                    <label><input type="radio" name="tema_site" value="dark" <%= valori.tema_site === 'dark' ? 'checked' : '' %>> dark</label>
+                    <label><input type="radio" name="tema_site" value="sepia" <%= valori.tema_site === 'sepia' ? 'checked' : '' %>> sepia</label>
+                </fieldset>
+                <label>Ocupatie<input class="form-control" name="ocupatie" value="<%= valori.ocupatie || 'client' %>"></label>
+                <label>Poza<input class="form-control" type="file" name="imagine" accept="image/*"></label>
+                <button class="btn btn-primary" type="submit">Creeaza cont</button>
+            </form>
+        </section>
+    </main>
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

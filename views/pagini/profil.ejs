@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Profil - Our Coffee Shop</title>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    <main>
+        <!-- Etapa8.1 -->
+        <!-- EXERCITIU: sistem_utilizatori-profil -->
+        <section class="panou-formular-utilizator">
+            <h2>Profil</h2>
+            <% if (erori && erori.length) { %><div class="alert alert-danger"><%= erori.join(" ") %></div><% } %>
+            <img class="poza-profil-mare" src="<%= utilizatorProfil.imagine || '/resurse/ImaginiGenerale/faviconPicture.png' %>" alt="Poza profil">
+            <form method="post" action="/profil" enctype="multipart/form-data" class="formular-utilizator">
+                <label>Username<input class="form-control" name="username" readonly value="<%= utilizatorProfil.username %>"></label>
+                <label>Nume<input class="form-control" name="nume" required value="<%= utilizatorProfil.nume %>"></label>
+                <label>Prenume<input class="form-control" name="prenume" required value="<%= utilizatorProfil.prenume %>"></label>
+                <label>E-mail<input class="form-control" type="email" name="email" required value="<%= utilizatorProfil.email %>"></label>
+                <label>Data nasterii<input class="form-control" type="date" name="data_nasterii" value="<%= utilizatorProfil.data_nasterii ? new Date(utilizatorProfil.data_nasterii).toISOString().slice(0,10) : '' %>"></label>
+                <label>Culoare chat<input class="form-control form-control-color" type="color" name="culoare_chat" value="<%= utilizatorProfil.culoare_chat || '#000000' %>"></label>
+                <label>Ocupatie<input class="form-control" name="ocupatie" value="<%= utilizatorProfil.ocupatie || '' %>"></label>
+                <label>Parola noua<input class="form-control" type="password" name="parola_noua"></label>
+                <label>Schimba poza<input class="form-control" type="file" name="imagine" accept="image/*"></label>
+                <fieldset>
+                    <legend>Tema site</legend>
+                    <% ['light', 'dark', 'sepia'].forEach(function(tema) { %>
+                        <label><input type="radio" name="tema_site" value="<%= tema %>" <%= utilizatorProfil.tema_site === tema ? 'checked' : '' %>> <%= tema %></label>
+                    <% }); %>
+                </fieldset>
+                <label><input type="checkbox" name="mentine_logat" <%= utilizatorProfil.mentine_logat ? 'checked' : '' %>> ramai logat automat</label>
+                <label>Parola curenta pentru confirmarea modificarilor<input class="form-control" type="password" name="parola_curenta" required></label>
+                <button class="btn btn-primary" type="submit">Salveaza modificarile</button>
+            </form>
+            <form method="post" action="/stergere-cont" class="formular-stergere-cont">
+                <h3>Stergere cont</h3>
+                <label>Parola<input class="form-control" type="password" name="parola_stergere" required></label>
+                <button class="btn btn-outline-danger" type="submit">Sterge contul</button>
+            </form>
+        </section>
+    </main>
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

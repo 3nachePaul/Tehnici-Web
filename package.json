@@ -1,0 +1,28 @@
+{
+  "name": "proiect-tehnici-web",
+  "version": "1.0.0",
+  "description": "Proiect pentru materia Tehnici Web",
+  "author": "Enache Paul",
+  "keywords": [
+    "cafenea",
+    "coffee",
+    "tehnici-web",
+    "express",
+    "ejs"
+  ],
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.19.0",
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.8",
+    "pg": "^8.20.0",
+    "sass": "^1.99.0"
+  }
+}

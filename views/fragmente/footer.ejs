@@ -1,11 +1,59 @@
+<!-- Etapa1.5, Etapa4.5 -->
 <footer id="contact">
-    <h2>Contact Us<i class="fa-duotone fa-solid fa-mug-hot"></i></h2>
+    <!-- Etapa2.5 -->
+    <!-- EXERCITIU: iconuri-font-extern -->
+    <h2>Contact Us <i class="fa-solid fa-mug-hot"></i></h2>
+    <p>Luați legătura cu noi pentru mai multe informații.</p>
+    <i class="fa-solid fa-cookie fa-spin-pulse"></i>
+
+    <!-- Etapa1.18 -->
+    <!-- EXERCITIU: contact-footer -->
     <address>
-        <p>Call us: <a href="tel:+15551234567">555-123-4567</a></p>
+        <!-- Etapa1.18 -->
+        <p>Telefon: <a href="tel:+40721234567">0721 234 567</a></p>
+
+        <!-- Etapa1.18 -->
+        <p>Adresă: <a href="https://www.google.com/maps?q=Facultatea+de+Matematica+si+Informatica+Bucuresti" target="_blank">
+            Str. Academiei nr. 14,<br>Sector 1, București
+        </a></p>
+
+        <!-- Bonus Task 1.13: iframe Google Maps -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2849.189544984772!2d26.10164437682874!3d44.43584447104103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff47790d69ef%3A0xbb5595445aa44e3!2sFacultatea%20de%20Matematic%C4%83%20%C8%99i%20Informatic%C4%83!5e0!3m2!1sen!2sro!4v1709289469313!5m2!1sen!2sro" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <!-- Etapa1.24 -->
+        <p>Email: <a href="mailto:contact@ourcoffeeshop.ro">contact@ourcoffeeshop.ro</a></p>
+
+        <!-- Etapa1.18 -->
+        <p>WhatsApp: <a href="https://wa.me/40721234567">Scrie-ne pe WhatsApp</a></p>
     </address>
-    <small>© Copyright <time datetime="2025-09-05">5 septembrie 2025</time></small>
+
+    <!-- Etapa1.18 -->
+    <!-- Task 1.12: link sus -->
+    <p><a href="#top">↑ Înapoi sus</a></p>
+
+    <!-- Task 1.14: copyright + time -->
+    <!-- Etapa1.13 -->
+    <small>&copy; Copyright <time datetime="<%= typeof ultimaModificareSite !== 'undefined' ? new Date(ultimaModificareSite).toISOString().slice(0,10) : '2025-03-25' %>"><%= typeof ultimaModificareSite !== 'undefined' ? new Date(ultimaModificareSite).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }) : '25 martie 2025' %></time> — Our Coffee Shop</small>
+
+    <!-- EXERCITIU: css-printare -->
+    <!-- Etapa1.19 -->
     <p class="print-banner">Acesta este un proiect școlar!</p>
 </footer>
-<a href="#top" id="link-top" aria-label="Back to top">
-    <p>↑</p>
-</a>
+
+<!-- Etapa3.2 -->
+<!-- EXERCITIU: orar-global -->
+<%- include('orar') %>
+
+<!-- EXERCITIU: link-top -->
+<!-- Etapa6.24 -->
+<div id="link-top-wrapper">
+    <a href="#top" id="link-top" aria-label="Înapoi sus">
+        <!-- Etapa2.8 -->
+        <div id="con"></div>
+    </a>
+    <span id="link-top-tooltip">text informativ</span>
+</div>
+
+<!-- EXERCITIU: animatie-banner -->
+<!-- Etapa7.2 -->
+<p id="banner" hidden>Acesta este un proiect scolar. <span id="mesaj-cookies">Acceptati cookie-urile de pe site? <button id="ok_cookies" type="button">Ok</button></span></p>

@@ -1,7 +1,648 @@
-:root {
+/* Etapa2.2 */
+/* EXERCITIU: schema-cromatica */
+/* Task 2.1: variabile de culoare in body */
+body {
     --coffee-brown: #6F4E37;
     --beige: #D2B48C;
     --warm-orange: #FF8C42;
     --cream: #F1EBD7;
     --dark-green: #556B2F;
+
+    --visited-color: var(--dark-green);
+    --link-spot-color: var(--warm-orange);
+}
+
+::selection {
+    background: var(--warm-orange);
+    color: var(--coffee-brown);
+}
+
+/* Etapa5.4 */
+.watermark,
+.print-banner {
+    display: none;
+}
+
+#announcements {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 2px solid var(--beige);
+}
+
+/* Etapa5.4 */
+#announcements h2 {
+    column-span: all;
+}
+
+@media (max-width: 1199px) {
+    #announcements {
+        column-count: 1;
+    }
+}
+
+/* Etapa4.22 */
+/* EXERCITIU: stilizare-linkuri */
+
+/* Linkuri vizitate */
+a:visited {
+    color: var(--visited-color);
+}
+
+/* Linkuri externe */
+a[href^="http"]::before {
+    content: "⮳";
+    font-size: 1.5em;
+    display: inline-block;
+    margin-right: 0.15em;
+    transition: color 0.3s ease;
+}
+
+a[href^="http"]:hover::before {
+    color: var(--warm-orange);
+}
+
+/* Link activ */
+a:active {
+    outline: 2px solid var(--coffee-brown);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* Hover pentru linkurile din continut */
+main a {
+    background-image: radial-gradient(
+        circle,
+        var(--link-spot-color) 0%,
+        var(--link-spot-color) 40%,
+        transparent 80%,
+        transparent 100%
+    );
+    background-position: center;
+    background-size: 0 0;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s ease;
+    border-radius: 4px;
+    padding: 0 2px;
+}
+
+main a:hover {
+    background-size: 100% 100%;
+}
+
+/* EXERCITIU: efect-css-stilizare-hr */
+
+/* Etapa5.4, Etapa5.6 */
+hr.separator-hr {
+    grid-column: 1 / -1;
+    width: min(100%, 760px);
+    height: 1rem;
+    margin: 1.5rem auto;
+    border: 0;
+    background: linear-gradient(
+        45deg,
+        var(--coffee-brown) 0%,
+        var(--coffee-brown) 14%,
+        transparent 14%,
+        transparent 19%,
+        var(--coffee-brown) 19%,
+        var(--coffee-brown) 78%,
+        transparent 78%,
+        transparent 83%,
+        var(--coffee-brown) 83%,
+        var(--coffee-brown) 100%
+    );
+}
+
+/* EXERCITIU: efect-css-duotone */
+
+.imagine-duotone {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(100%, 520px);
+    aspect-ratio: 4 / 3;
+    margin: 1.5rem auto;
+    border-radius: 8px;
+    background-image: var(--duotone-image);
+    background-position: center;
+    background-size: cover;
+    filter: brightness(1.65) grayscale(1);
+    transition: filter 1.6s linear, transform 1.6s linear;
+}
+
+/* Etapa5.4, Etapa5.6 */
+.imagine-duotone::before,
+.imagine-duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: background-color 1.6s linear;
+    pointer-events: none;
+}
+
+.imagine-duotone::before {
+    background-color: var(--dark-green);
+    mix-blend-mode: darken;
+}
+
+.imagine-duotone::after {
+    background-color: var(--warm-orange);
+    mix-blend-mode: lighten;
+}
+
+.imagine-duotone:hover {
+    filter: brightness(1.85) grayscale(1);
+    transform: scale(1.02);
+}
+
+.imagine-duotone:hover::before {
+    background-color: var(--coffee-brown);
+}
+
+.imagine-duotone:hover::after {
+    background-color: var(--cream);
+}
+
+/* EXERCITIU: efect-css-reflexie-text */
+
+.text-reflexie {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1.2em;
+    color: var(--coffee-brown);
+    line-height: 1;
+    min-width: max-content;
+}
+
+/* Etapa5.4, Etapa5.6 */
+.text-reflexie::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    color: var(--coffee-brown);
+    transform-origin: 0 0;
+    transform: rotateX(180deg) skew(-35deg) scaleY(0.45) translate(0.2em, -0.45em);
+    opacity: 0.45;
+    filter: blur(1.5px);
+    pointer-events: none;
+    transition: transform 0.8s ease, opacity 0.8s ease, filter 0.8s ease;
+}
+
+.text-reflexie:hover::after {
+    transform: rotateX(180deg) skew(-35deg) scaleY(0.85) translate(0.2em, -0.28em);
+    opacity: 0.6;
+    filter: blur(2px);
+}
+
+.oferta-curenta {
+    grid-column: 1 / -1;
+    background: var(--coffee-brown);
+    color: var(--cream);
+    border: 3px solid var(--warm-orange);
+    text-align: center;
+    animation: plimba-oferta 12s linear infinite;
+}
+
+.oferta-curenta.oferta-expira {
+    color: #fff;
+    background: #9b1c1c;
+}
+
+@keyframes plimba-oferta {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    /* Etapa5.4 */
+    50% {
+        transform: translateX(1rem);
+    }
+}
+
+.lista-produse-noi {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.2rem;
+}
+
+#btn-orar-global {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 1800;
+}
+
+.orar-global {
+    position: fixed;
+    left: 1rem;
+    bottom: 4rem;
+    z-index: 1900;
+    width: min(92vw, 360px);
+    background: var(--cream);
+    color: var(--coffee-brown);
+    border: 2px solid var(--coffee-brown);
+    padding: 1rem;
+    box-shadow: var(--box-shadow);
+}
+
+.orar-global table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orar-global th,
+.orar-global td {
+    border: 1px solid var(--beige);
+    padding: 0.35rem;
+}
+
+.orar-global .zi-curenta {
+    background: rgba(255, 140, 66, 0.25);
+}
+
+.status-deschis {
+    color: var(--dark-green);
+    font-weight: 800;
+}
+
+.status-inchis {
+    color: #9b1c1c;
+    font-weight: 800;
+}
+
+#container-comparare {
+    position: fixed;
+    right: 1rem;
+    top: 5rem;
+    z-index: 2100;
+    display: grid;
+    gap: 0.45rem;
+    background: var(--coffee-brown);
+    color: var(--cream);
+    border: 2px solid var(--warm-orange);
+    padding: 0.75rem;
+    box-shadow: var(--box-shadow);
+}
+
+#container-comparare span {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+/* Etapa6.25 */
+#container-comparare button {
+    border: 1px solid var(--cream);
+    background: transparent;
+    color: inherit;
+}
+
+.zona-utilizator {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    flex: 0 1 auto;
+}
+
+.formular-login-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.formular-login-header .form-control {
+    width: 8.5rem;
+}
+
+.utilizator-logat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.utilizator-logat img {
+    width: 42px;
+    height: 42px;
+    min-width: 0;
+    max-width: none;
+    object-fit: cover;
+    border: 2px solid var(--coffee-brown);
+}
+
+.utilizatori-online {
+    min-width: 8rem;
+}
+
+.utilizatori-online ul {
+    margin: 0.35rem 0 0;
+    padding-left: 1rem;
+}
+
+.mesaj-flash,
+.mesaj-modificari-site {
+    position: fixed;
+    right: 1rem;
+    top: 1rem;
+    z-index: 3000;
+    max-width: min(92vw, 420px);
+    box-shadow: var(--box-shadow, 0 0.5rem 1.2rem rgba(0, 0, 0, 0.2));
+}
+
+.mesaj-modificari-site {
+    background: var(--warm-orange);
+    color: #24140a;
+    border: 2px solid var(--coffee-brown);
+    padding: 0.8rem 1rem;
+    font-weight: 900;
+    animation: ascunde-mesaj-modificari 3s ease forwards;
+}
+
+@keyframes ascunde-mesaj-modificari {
+    0%, 80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-0.8rem);
+        visibility: hidden;
+    }
+}
+
+.panou-formular-utilizator {
+    max-width: 920px;
+}
+
+.formular-utilizator {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.85rem;
+    align-items: end;
+}
+
+.formular-utilizator label,
+.formular-utilizator fieldset {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.formular-utilizator fieldset {
+    border: 1px solid var(--beige);
+    padding: 0.75rem;
+}
+
+.poza-profil-mare {
+    width: 150px;
+    height: 150px;
+    min-width: 0;
+    max-width: none;
+    object-fit: cover;
+    border: 3px solid var(--coffee-brown);
+    margin-bottom: 1rem;
+}
+
+.formular-stergere-cont {
+    margin-top: 1.5rem;
+    border-top: 2px solid var(--beige);
+    padding-top: 1rem;
+}
+
+.pagina-mentenanta {
+    min-height: 70vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+.info-logare {
+    border-left: 6px solid var(--warm-orange);
+}
+
+.rand-admin-produs {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 8rem 6rem 7rem auto;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+/* Etapa7.2 */
+#banner {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 2600;
+    width: 25vw;
+    height: 25vw;
+    min-width: 210px;
+    min-height: 210px;
+    max-width: 360px;
+    max-height: 360px;
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: clamp(1rem, 2vw, 1.4rem);
+    color: var(--cream);
+    background: rgba(111, 78, 55, 0.75);
+    border: 3px solid var(--warm-orange);
+    box-shadow: 0 0.8rem 2rem rgba(38, 24, 14, 0.32);
+    font-size: clamp(0.95rem, 1.55vw, 1.35rem);
+    font-weight: 800;
+    line-height: 1.25;
+    transform-origin: left bottom;
+    animation: aparitie-banner 5s ease forwards;
+}
+
+#banner[hidden] {
+    display: none;
+}
+
+#mesaj-cookies {
+    display: grid;
+    gap: 0.55rem;
+}
+
+#ok_cookies {
+    justify-self: start;
+    border: 0;
+    background: var(--warm-orange);
+    color: #2e1c10;
+    font: inherit;
+    padding: 0.4rem 0.85rem;
+    cursor: pointer;
+}
+
+#ok_cookies:hover {
+    background: var(--cream);
+}
+
+#btn-orar-global {
+    left: clamp(225px, 27vw, 380px);
+}
+
+@keyframes aparitie-banner {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+        background: rgba(85, 107, 47, 0);
+    }
+    100% {
+        opacity: 0.75;
+        transform: scale(1);
+        background: rgba(111, 78, 55, 0.75);
+    }
+}
+
+/* Etapa7.2 */
+@media (max-width: 1199px) {
+    #banner {
+        animation: none;
+        opacity: 0.75;
+        transform: none;
+        width: 25vw;
+        height: 25vw;
+        min-width: 0;
+        min-height: 0;
+        padding: clamp(0.25rem, 1vw, 0.8rem);
+        font-size: clamp(0.48rem, 1.85vw, 0.95rem);
+        overflow: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Etapa7.2 */
+    main > section {
+        padding: 0.75rem;
+    }
+
+    .text-reflexie {
+        min-width: 0;
+        margin-bottom: 0.75rem;
+    }
+
+    .theme-switch,
+    .formular-login-header {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .zona-utilizator {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        justify-items: stretch;
+    }
+
+    .formular-login-header {
+        display: grid;
+        grid-template-columns: 1fr;
+        max-width: min(100%, 18rem);
+    }
+
+    .formular-login-header .form-control {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .formular-login-header a {
+        grid-column: auto;
+    }
+
+    .utilizatori-online {
+        min-width: 0;
+    }
+
+    .panou-formular-utilizator {
+        max-width: 100%;
+    }
+
+    .formular-utilizator {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: min(100%, 22rem);
+    }
+
+    .formular-utilizator label,
+    .formular-utilizator fieldset,
+    .formular-utilizator input,
+    .formular-utilizator select,
+    .formular-utilizator textarea,
+    .formular-utilizator button,
+    .formular-utilizator .form-control,
+    .formular-utilizator .form-select {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .formular-utilizator small,
+    blockquote,
+    p,
+    figcaption {
+        max-width: 32ch;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    figure {
+        width: 100%;
+        max-width: 100%;
+        margin-inline: 0;
+    }
+
+    figure a,
+    figure picture,
+    figure img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    iframe,
+    object,
+    embed,
+    #video-container,
+    .video-container-propriu video {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    #btn-orar-global {
+        left: auto;
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .rand-admin-produs {
+        grid-template-columns: 1fr;
+    }
+}
+
+:root[data-theme="sepia"] body,
+:root[data-theme="sepia"] main > section,
+:root[data-theme="sepia"] footer,
+:root[data-theme="sepia"] header {
+    background: #ead7b7 !important;
+    color: #4b2f1d;
+}
+
+:root[data-theme="sepia"] a {
+    color: #6b3f17;
+}
+
+/* Etapa6.4 */
+:root[data-theme="sepia"] {
+    --product-panel-bg: #f3e3c7;
+    --product-card-bg: #fff5df;
+    --product-border: #9b7650;
 }

@@ -1,5 +1,7 @@
+<!-- Etapa0.1, Etapa1.1, Etapa1.20, Etapa4.4 -->
 <!DOCTYPE html>
 <html lang="ro">
+<!-- Etapa4.5 -->
 <head>
     <%- include('../fragmente/head') %>
 </head>
@@ -8,26 +10,76 @@
         <b>Enache<br>Paul</b>
     </div>
 
+    <!-- Etapa1.5 -->
     <%- include('../fragmente/header') %>
 
+    <!-- Etapa2.3 -->
     <main>
+        <!-- Etapa6.17 -->
+        <!-- EXERCITIU: oferte -->
+        <% if (typeof ofertaCurenta !== "undefined" && ofertaCurenta) { %>
+            <section id="oferta-curenta" class="oferta-curenta" data-finalizare="<%= ofertaCurenta.data_finalizare %>">
+                <h2>Oferta momentului</h2>
+                <p><strong><%= ofertaCurenta.reducere %>% reducere</strong> la categoria <strong><%= ofertaCurenta.categorie.replaceAll("_", " ") %></strong>.</p>
+                <p>Expiră în <span id="timer-oferta">--:--:--</span></p>
+            </section>
+        <% } %>
+        <!-- Etapa8.7 -->
+        <% if (typeof utilizator !== "undefined" && utilizator && typeof timpDeLaUltimaLogare !== "undefined" && timpDeLaUltimaLogare !== null) { %>
+            <section class="info-logare">
+                <p>De la ultima logare au trecut aproximativ <strong><%= Math.floor(timpDeLaUltimaLogare / 60000) %> minute</strong>.</p>
+            </section>
+        <% } %>
+
+        <!-- Etapa1.6 -->
+        <!-- EXERCITIU: structura-html -->
         <section id="about-us">
-            <h2>About Us</h2>
+            <!-- Etapa1.7 -->
+            <!-- EXERCITIU: hgroup -->
+            <hgroup>
+                <h2>About Us</h2>
+                <p>Din 2010, cu pasiune pentru cafea</p>
+            </hgroup>
+            <!-- Etapa1.9 -->
             <section>
                 <h3>Our Story</h3>
                 <p>Learn about our journey and how we started.</p>
                 <blockquote>
                     <p>"Our coffee shop started with a dream to bring the best coffee experience to our community."</p>
                 </blockquote>
+                <!-- Etapa1.11, Etapa1.13, Etapa4.7 -->
+                <!-- EXERCITIU: imagine-responsive, link-imagine -->
                 <figure>
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/resurse/ImaginiGenerale/ImagineTask1Telefon.jpg">
-                        <source media="(max-width: 1200px)" srcset="/resurse/ImaginiGenerale/ImagineTask1Tableta.jpg">
-                        <img src="/resurse/ImaginiGenerale/ImagineTask1Origial.webp" alt="A cup of coffee">
-                    </picture>
-                    <figcaption>And this is what our shoop looks like.</figcaption>
+                    <a href="/resurse/ImaginiGenerale/ImagineTask1Origial.webp">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset="/resurse/ImaginiGenerale/ImagineTask1Telefon.jpg">
+                            <source media="(max-width: 1200px)" srcset="/resurse/ImaginiGenerale/ImagineTask1Tableta.jpg">
+                            <img src="/resurse/ImaginiGenerale/ImagineTask1Origial.webp" alt="Interiorul cafenelei noastre" title="Cafeneaua noastra - atmosfera primitoare cu aroma de cafea">
+                        </picture>
+                    </a>
+                    <figcaption>Interiorul cafenelei noastre — faceți click pe imagine pentru a o vedea mai mare.</figcaption>
                 </figure>
+                <!-- EXERCITIU: efect-css-duotone -->
+                <!-- Etapa5.4 -->
+                <div class="imagine-duotone" style="--duotone-image: url('/resurse/ImaginiGenerale/ImagineTask1Origial.webp');" role="img" aria-label="Interiorul cafenelei cu efect duotone"></div>
             </section>
+            <!-- EXERCITIU: task-video -->
+            <!-- Etapa4.21, Etapa5.4 -->
+            <section id="video-intro">
+                <h3>Demonstrație Video</h3>
+                <p>Urmăriți cum se prepară o cafea perfectă în cafeneaua noastră.</p>
+                <!-- EXERCITIU: video-vtt -->
+                <div id="video-container">
+                    <video controls preload="none" poster="/resurse/ImaginiGenerale/ImagineTask1Origial.webp">
+                        <source src="/resurse/video/ice_coffee_pour.mp4" type="video/mp4">
+                        <source src="/resurse/video/ice_coffee_pour.webm" type="video/webm">
+                        <track src="/resurse/subtritari/subtitrare_ro.vtt" kind="captions" srclang="ro" label="Română" default>
+                        <track src="/resurse/subtritari/subtitrare_en.vtt" kind="captions" srclang="en" label="English">
+                        Browserul dumneavoastră nu suportă tag-ul video.
+                    </video>
+                </div>
+            </section>
+
             <section>
                 <h3>Our Mission</h3>
                 <p>Discover our mission and values.</p>
@@ -39,26 +91,11 @@
             </section>
         </section>
 
-        <!-- SECTIUNE VIDEO NOUA -->
-        <section id="video-intro">
-            <h2>Demonstrație Video</h2>
-            <p>Urmăriți cum se prepară o cafea perfectă în cafeneaua noastră.</p>
-            
-            <!-- Container adaugat pentru a controla dimensiunea -->
-            <div id="video-container">
-                <video controls preload="metadata" poster="/resurse/video/poster_cafea.jpg">
-                    <source src="/resurse/video/cafea.mp4" type="video/mp4">
-                    <source src="/resurse/video/cafea.webm" type="video/webm">
-                    <track src="/resurse/subtitrari/subtitrare_ro.vtt" kind="captions" srclang="ro" label="Română" default>
-                    <track src="/resurse/subtitrari/subtitrare_en.vtt" kind="captions" srclang="en" label="English">
-                    Browserul dumneavoastră nu suportă tag-ul video.
-                </video>
-            </div>
-        </section>
-
+        <!-- EXERCITIU: tabel-html -->
         <section id="table">
             <h2>Menu</h2>
             <div class="table-container">
+                <!-- Etapa1.15, Etapa2.6 -->
                 <table>
                     <caption>Our Menu</caption>
                     <thead>
@@ -94,6 +131,13 @@
                             <td>Freshly made sandwich</td>
                             <td>In Stock</td>
                         </tr>
+                        <!-- Task 1.14: rand 5 -->
+                        <tr>
+                            <td>Latte</td>
+                            <td>$3.50</td>
+                            <td>Espresso cu lapte spumat</td>
+                            <td>In Stock</td>
+                        </tr>
                     </tbody>
                     <tfoot>
                         <tr>
@@ -113,26 +157,166 @@
             </article>
         </section>
 
+        <!-- EXERCITIU: time-meter -->
         <section id="events">
             <h2>Events</h2>
-            <!-- Content for Events section -->
+            <!-- Task 1.9: lista cu time -->
+            <!-- Etapa1.10, Etapa1.17 -->
+            <ol>
+                <li>
+                    <time datetime="2025-04-05T10:00">5 aprilie 2025, ora 10:00</time> —
+                    <b>Degustare de cafea</b> — Vă invităm la o sesiune specială de degustare a celor mai bune soiuri de cafea din lume.
+                    <!-- Task 1.16: meter sub low -->
+                    <br>Locuri rezervate: <meter value="3" min="0" max="30" low="8" high="25" optimum="15" title="3 din 30 locuri rezervate">3 din 30</meter>
+                </li>
+                <li>
+                    <time datetime="2025-04-12T14:00">12 aprilie 2025, ora 14:00</time> —
+                    <b>Atelier de barista</b> — Veniți să învățați secretele preparării unui espresso perfect.
+                    <!-- Task 1.16: meter peste high -->
+                    <br>Persoane interesate: <meter value="27" min="0" max="30" low="8" high="22" optimum="30" title="27 din 30 persoane interesate">27 din 30</meter>
+                </li>
+                <li>
+                    <time datetime="2025-04-20T09:00">20 aprilie 2025, ora 09:00</time> —
+                    <b>Concurs latte art</b> — Participanții vor demonstra abilități de creare a artei cu spumă de lapte.
+                </li>
+            </ol>
         </section>
 
+        <!-- EXERCITIU: efect-css-stilizare-hr -->
+        <hr class="separator-hr">
+
+        <!-- Etapa0.5, Etapa1.3, Etapa1.12, Etapa5.4 -->
+        <!-- EXERCITIU: text-semantic -->
         <section id="announcements">
             <h2>Announcements</h2>
             <p><b>Coffee</b> is one of the most popular beverages in the world. It is made from roasted coffee beans, which are the seeds of berries from the <i>Coffea</i> plant. The two most common types of coffee beans are <b>Arabica</b> and <b>Robusta</b>.</p>
             <p>The process of making coffee involves several steps, including <dfn>grinding</dfn> the beans, brewing, and serving. The <abbr title="International Coffee Organization">ICO</abbr> oversees the global coffee trade and ensures quality standards are met.</p>
             <p><strong>Warning:</strong> Consuming too much coffee can lead to health issues such as insomnia and increased heart rate. It is recommended to limit your intake to a moderate amount.</p>
+            <p>Many people enjoy coffee for its rich flavor and stimulating effects. As the famous quote goes, <q>Good communication is just as stimulating as black coffee, and just as hard to sleep after.</q></p>
+            <p>In recent years, there has been a growing interest in <em>specialty coffee</em>, which focuses on high-quality beans and precise brewing methods. This trend has led to the rise of <ins>third-wave coffee shops</ins>, which emphasize the <s>mass production</s> <ins>artisanal</ins> approach to coffee making.</p>
+            <p>For more detailed information, you can refer to the book <cite>The World Atlas of Coffee</cite> by James Hoffmann.</p>
+            <!-- Etapa0.6, Etapa1.13, Etapa4.22 -->
+            <!-- EXERCITIU: linkuri-html extern -->
+            <p>For more information about coffee, visit <a href="https://www.coffee.org" target="_blank">Coffee.org</a>.</p>
+            <!-- EXERCITIU: linkuri-html fragment + wbr -->
+            <p>Date statistice despre productia mondiala de cafea:
+                <a href="https://www.ico.org/new_historical.asp?section=Statistics#Historical">https://www.ico.org/<wbr>new_historical.asp<wbr>?section=Statistics<wbr>#Historical</a>
+            </p>
         </section>
-        
+
+        <!-- EXERCITIU: galerie-statica -->
+        <%- include('../fragmente/galerie-statica') %>
+        <!-- EXERCITIU: galerie-animata -->
+        <%- include('../fragmente/galerie-animata') %>
+
+        <!-- EXERCITIU: produse-noi -->
+        <% if (typeof produseNoi !== "undefined" && produseNoi.length) { %>
+            <section id="produse-noi">
+                <h2>Produse noi</h2>
+                <!-- Etapa6.23 -->
+                <ul class="lista-produse-noi">
+                    <% produseNoi.forEach(function(produs) { %>
+                        <li><a href="/produs/<%= produs.id %>"><%= produs.nume %></a> <time datetime="<%= produs.data_iso %>"><%= produs.data_formatata %></time></li>
+                    <% }); %>
+                </ul>
+            </section>
+        <% } %>
+
+        <section id="onlineUsers">
+            <h2>Online Users</h2>
+        </section>
+
         <section id="userAndStatistics">
             <h2>User and Statistics</h2>
+            <!-- EXERCITIU: node-ejs -->
+            <!-- Etapa4.16 -->
             <p>IP-ul dumneavoastră este: <%= ip %></p>
         </section>
-        
+
+        <section id="siteAndServerInfo">
+            <h2>Site and Server Info</h2>
+        </section>
+
+        <!-- EXERCITIU: sectionare-html -->
+        <section id="extra">
+            <h2>Extra</h2>
+            <section id="idk">
+                <!-- Etapa1.6 -->
+                <article class="video-container">
+                    <h3>Videos</h3>
+                    <p>Watch our videos:</p>
+                    <div class="video-flex-container">
+                        <!-- Etapa1.14, Etapa1.25, Etapa2.7 -->
+                        <!-- EXERCITIU: iframe-video -->
+                        <div class="video-tabs">
+                            <a href="https://www.youtube.com/embed/MYPVQccHhAQ" target="video-iframe" class="video-tab">Video 1</a>
+                            <a href="https://www.youtube.com/embed/jhlCWuK0V8s" target="video-iframe" class="video-tab">Video 2</a>
+                        </div>
+                        <div class="video-content">
+                            <iframe name="video-iframe" width="560" height="315" src="https://www.youtube.com/embed/MYPVQccHhAQ" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </article>
+                <!-- Etapa1.13, Etapa1.22 -->
+                <article>
+                    <h3>Download</h3>
+                    <p>Download our menu:</p>
+                    <object data="/resurse/coffee_menu.pdf" type="application/pdf" width="500" height="678">
+                        <p>Your browser does not support PDF viewing. <a href="/resurse/coffee_menu.pdf">Download Menu</a></p>
+                    </object>
+                    <!-- Task 1.12: download -->
+                    <p><a href="/resurse/coffee_menu.pdf" download="meniu_cafenea_descarcata.pdf">Descarcă Meniu (PDF)</a></p>
+                </article>
+            </section>
+        </section>
     </main>
+
+    <!-- Etapa1.16 -->
+    <!-- Etapa 1.12: details + summary -->
+    <details>
+        <summary>Frequently Asked Questions</summary>
+        <section>
+            <h3>What are your opening hours?</h3>
+            <p>We are open from 7 AM to 10 PM every day.</p>
+        </section>
+        <section>
+            <h3>Do you offer Wi-Fi?</h3>
+            <p>Yes, we offer free Wi-Fi for all our customers.</p>
+        </section>
+        <section>
+            <h3>Do you have vegan options?</h3>
+            <p>Yes, we have a variety of vegan options available.</p>
+        </section>
+    </details>
+
+    <details id="special-offers">
+        <summary>Special Offers This Week</summary>
+        <section>
+            <h3>Monday - Coffee and Cake Deal</h3>
+            <p>Enjoy a slice of cake with any coffee for just $5.</p>
+        </section>
+        <section>
+            <h3>Wednesday - Two for One Pastries</h3>
+            <p>Buy one pastry and get another one for free.</p>
+        </section>
+        <section>
+            <h3>Friday - Discount on Iced Drinks</h3>
+            <p>Get 20% off on all iced drinks.</p>
+        </section>
+    </details>
+
+    <details>
+        <summary>Our Coffee Sourcing</summary>
+        <section>
+            <h3>Where do you source your coffee beans?</h3>
+            <p>We source our coffee beans from various regions around the world, including Ethiopia, Colombia, and Brazil.</p>
+        </section>
+        <section>
+            <h3>Are your coffee beans ethically sourced?</h3>
+            <p>Yes, we are committed to sourcing our coffee beans ethically and sustainably.</p>
+        </section>
+    </details>
     
     <%- include('../fragmente/footer') %>
 </body>
 </html>
-

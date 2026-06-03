@@ -2,22 +2,27 @@ WEBVTT
 
 STYLE
 ::cue {
-background: rgba(255, 255, 255, 0.3);
-color: var(--coffee-brown, #6F4E37);
+    background: transparent;
+    color: white;
+    text-shadow: 1px 1px 2px black, -1px -1px 2px black, 0 0 4px black;
+    font-family: 'Inconsolata', monospace;
+    font-size: 1rem;
 }
-::cue(.intro) {
-align: middle;
-line: 50%;
-}
 
-00:00:00.000 --> 00:00:05.000
-<c.intro><b>Making coffee with an espresso machine</b><br>A short guide</c>
+00:00:00.000 --> 00:00:04.000
+Welcome to Our Coffee Shop!
 
-00:00:07.000 --> 00:00:12.000
-The first step is grinding the freshly roasted coffee beans.
+00:00:04.000 --> 00:00:08.000 line:10% position:50% align:center
+☕ Specialty Coffee
 
-00:00:15.000 --> 00:00:20.000
-Then, the ground coffee is tamped evenly into the portafilter.
+00:00:04.000 --> 00:00:08.000 line:85% position:50% align:center
+Crafted with passion every day
 
-00:00:22.000 --> 00:00:27.000
-The perfect extraction takes between 25 and 30 seconds.
+00:00:08.000 --> 00:00:13.000
+Watch how a perfect iced coffee is prepared.
+
+00:00:13.000 --> 00:00:18.000
+Fresh ingredients, carefully selected.
+
+00:00:18.000 --> 00:00:23.000
+We invite you to visit us and taste the difference!

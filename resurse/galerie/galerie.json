@@ -1,0 +1,188 @@
+{
+    "cale_originale": "resurse/galerie/originale",
+    "cale_galerie": "resurse/galerie/mari",
+    "cale_mediu": "resurse/galerie/medii",
+    "cale_mic": "resurse/galerie/mici",
+    "imagini": [
+        {
+            "cale_relativa": "espresso-steam.svg",
+            "nume": "Espresso cu abur",
+            "descriere": "Ceasca de espresso cu abur cald.",
+            "alt": "Ceasca de espresso cu abur",
+            "timp": "dimineata",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "latte-rosetta.svg",
+            "nume": "Latte rosetta",
+            "descriere": "Latte cu model rosetta in spuma.",
+            "alt": "Latte art rosetta",
+            "timp": "dimineata",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "copper-machine.svg",
+            "nume": "Espressor de cupru",
+            "descriere": "Espressor stilizat pregatit pentru prima cafea.",
+            "alt": "Espressor de cupru",
+            "timp": "dimineata",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "morning-window.svg",
+            "nume": "Fereastra de dimineata",
+            "descriere": "Masa de cafenea luminata de soare.",
+            "alt": "Masa langa fereastra",
+            "timp": "dimineata",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "grinder-beans.svg",
+            "nume": "Rasnita si boabe",
+            "descriere": "Boabe proaspete langa rasnita cafenelei.",
+            "alt": "Rasnita cu boabe de cafea",
+            "timp": "dimineata",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "moka-pot.svg",
+            "nume": "Moka pot",
+            "descriere": "Cafetiera moka cu aroma intensa.",
+            "alt": "Cafetiera moka",
+            "timp": "dimineata",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "pour-over.svg",
+            "nume": "Pour over",
+            "descriere": "Cafea filtrata manual in ritm lent.",
+            "alt": "Pour over cu filtru",
+            "timp": "zi",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "cold-brew.svg",
+            "nume": "Cold brew",
+            "descriere": "Pahar rece cu cuburi de gheata si cafea.",
+            "alt": "Pahar de cold brew",
+            "timp": "zi",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "tea-green.svg",
+            "nume": "Ceai verde",
+            "descriere": "Ceasca de ceai verde cu frunze aromate.",
+            "alt": "Ceasca de ceai verde",
+            "timp": "zi",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "pastry-case.svg",
+            "nume": "Vitrina cu patiserie",
+            "descriere": "Croissante si prajituri in vitrina cafenelei.",
+            "alt": "Vitrina cu patiserie",
+            "timp": "zi",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "lemon-tart.svg",
+            "nume": "Tarta cu lamaie",
+            "descriere": "Felie luminoasa de tarta cu lamaie.",
+            "alt": "Tarta cu lamaie",
+            "timp": "zi",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "cafe-books.svg",
+            "nume": "Cafea si carti",
+            "descriere": "Pauza de lectura cu o cafea calda.",
+            "alt": "Cafea langa carti",
+            "timp": "zi",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "night-counter.svg",
+            "nume": "Tejghea de seara",
+            "descriere": "Lumini calde peste tejgheaua cafenelei.",
+            "alt": "Tejghea de cafenea seara",
+            "timp": "noapte",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "macchiato-moon.svg",
+            "nume": "Macchiato de seara",
+            "descriere": "Macchiato cu spuma sub lumina lunii.",
+            "alt": "Macchiato seara",
+            "timp": "noapte",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "brownie-espresso.svg",
+            "nume": "Brownie espresso",
+            "descriere": "Desert de ciocolata langa espresso.",
+            "alt": "Brownie si espresso",
+            "timp": "noapte",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "cinnamon-roll.svg",
+            "nume": "Rulou cu scortisoara",
+            "descriere": "Rulou dulce pentru final de zi.",
+            "alt": "Rulou cu scortisoara",
+            "timp": "noapte",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "iced-latte-night.svg",
+            "nume": "Iced latte nocturn",
+            "descriere": "Pahar rece de latte pe fundal intunecat.",
+            "alt": "Iced latte de seara",
+            "timp": "noapte",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        },
+        {
+            "cale_relativa": "quiet-booth.svg",
+            "nume": "Colt linistit",
+            "descriere": "Canapea de cafenea pentru seri calme.",
+            "alt": "Colt linistit de cafenea",
+            "timp": "noapte",
+            "autor": "Enache Paul",
+            "licenta": "CC0 / imagine originala generata local pentru proiect",
+            "sursa": "resurse proprii"
+        }
+    ]
+}

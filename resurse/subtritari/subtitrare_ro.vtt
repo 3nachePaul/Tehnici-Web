@@ -2,22 +2,27 @@ WEBVTT
 
 STYLE
 ::cue {
-background: rgba(255, 255, 255, 0.3);
-color: var(--coffee-brown, #6F4E37);
+    background: transparent;
+    color: white;
+    text-shadow: 1px 1px 2px black, -1px -1px 2px black, 0 0 4px black;
+    font-family: 'Inconsolata', monospace;
+    font-size: 1rem;
 }
-::cue(.intro) {
-align: middle;
-line: 50%;
-}
 
-00:00:00.000 --> 00:00:05.000
-<c.intro><b>Prepararea cafelei la espressor</b><br>Un scurt ghid</c>
+00:00:00.000 --> 00:00:04.000
+Bine ați venit la Our Coffee Shop!
 
-00:00:07.000 --> 00:00:12.000
-Primul pas este măcinarea boabelor de cafea proaspăt prăjite.
+00:00:04.000 --> 00:00:08.000 line:10% position:50% align:center
+☕ Cafea de specialitate
 
-00:00:15.000 --> 00:00:20.000
-Apoi, cafeaua măcinată se presează uniform în portafiltru.
+00:00:04.000 --> 00:00:08.000 line:85% position:50% align:center
+Preparată cu pasiune în fiecare zi
 
-00:00:22.000 --> 00:00:27.000
-Extracția perfectă durează între 25 și 30 de secunde.
+00:00:08.000 --> 00:00:13.000
+Urmăriți cum se prepară o cafea cu gheață perfectă.
+
+00:00:13.000 --> 00:00:18.000
+Ingrediente proaspete, selecționate cu grijă.
+
+00:00:18.000 --> 00:00:23.000
+Vă invităm să ne vizitați și să gustați diferența!

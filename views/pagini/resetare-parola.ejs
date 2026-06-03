@@ -1,0 +1,13 @@
+<!-- Etapa8.9 -->
+<!DOCTYPE html>
+<html lang="ro">
+<head><%- include('../fragmente/head') %><title>Resetare parola</title></head>
+<body>
+<%- include('../fragmente/header') %>
+<main><!-- EXERCITIU: sistem_utilizatori-resetare-parola --><section class="panou-formular-utilizator"><h2>Resetare parola</h2>
+<% if (trimis) { %><div class="alert alert-info">Daca utilizatorul exista, a fost trimis un link de resetare.</div><% } %>
+<% if (erori && erori.length) { %><div class="alert alert-danger"><%= erori.join(" ") %></div><% } %>
+<form method="post" action="/resetare-parola" class="formular-utilizator"><label>Username<input class="form-control" name="username" required></label><button class="btn btn-primary">Trimite link</button></form>
+</section></main>
+<%- include('../fragmente/footer') %>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Seturi - Our Coffee Shop</title>
+</head>
+<body>
+    <div class="watermark">
+        <b>Enache<br>Paul</b>
+    </div>
+
+    <%- include('../fragmente/header') %>
+
+    <main>
+        <!-- Etapa6.22 -->
+        <!-- EXERCITIU: bonus-seturi-produse -->
+        <section id="pagina-seturi">
+            <h2>Seturi de produse</h2>
+            <div class="lista-seturi">
+                <% seturi.forEach(function(set) { %>
+                    <article class="set-card">
+                        <h3><%= set.nume %></h3>
+                        <p><%= set.descriere %></p>
+                        <p>Reducere set: <strong><%= set.reducere %>%</strong></p>
+                        <p><s><%= set.pret_initial.toFixed(2) %> lei</s> <strong><%= set.pret_final.toFixed(2) %> lei</strong></p>
+                        <div class="produse-set">
+                            <% set.produse.forEach(function(produs) { %>
+                                <a href="/produs/<%= produs.id %>">
+                                    <img src="<%= produs.imagine %>" alt="<%= produs.nume %>">
+                                    <span><%= produs.nume %></span>
+                                </a>
+                            <% }); %>
+                        </div>
+                    </article>
+                <% }); %>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

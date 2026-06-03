@@ -1,19 +1,21 @@
-/* Stil pentru containerul video principal */
+/* Etapa4.21, Etapa5.4 */
+/* EXERCITIU: task-video */
+
+/* Video local */
 .video-container-propriu {
     margin: 2rem 0;
     text-align: center;
 }
 
 .video-container-propriu video {
-    width: 90%; /* Latime procentuala */
-    max-width: 800px; /* Latime maxima */
-    min-width: 300px; /* Latime minima */
+    width: 90%;
+    max-width: 800px;
+    min-width: 300px;
     height: auto;
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
 }
 
-/* Stil pentru subtitrarile VTT */
 .video-container-propriu video::cue {
     background: rgba(255, 255, 255, 0.3);
     color: var(--coffee-brown, #6F4E37);
@@ -21,127 +23,167 @@
     font-weight: bold;
 }
 
-/* Stil pentru textul de introducere centrat */
 .video-container-propriu video::cue(.intro) {
     align-items: center;
     line-height: 50%;
 }
 
-/* Codul vechi pentru iframe-uri - il puteti pastra sau sterge daca nu mai e relevant */
+/* Etapa2.7 */
+/* Etapa 2.6: stilizare-taburi */
+
 .video-flex-container {
     display: flex;
+    flex-direction: column;
     position: relative;
-    min-height: 350px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .video-tabs {
     display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 2rem;
-    align-self: flex-start;
-    margin-right: 0;
-    z-index: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 .video-tab {
-    display: block;
-    background-color: var(--bg-color-header, #f0f0f0);
-    padding: 1rem;
-    margin-bottom: 0.5rem;
-    border-radius: 0.5rem 0 0 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 10rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.65rem 1.4rem;
+    border: 3px solid var(--dark-green);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    background: #ffffff;
+    color: var(--dark-green);
+    font-weight: bold;
+    font-family: 'Inconsolata', monospace;
     text-decoration: none;
-    color: #333;
-    box-shadow: -2px 2px 5px rgba(0,0,0,0.1);
-    transition: all 0.3s ease;
-    border-right: none;
-    border-left: 4px solid #844d01;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.25s ease, color 0.25s ease,
+                border-color 0.25s ease;
 }
 
-.video-tab:hover, .video-tab:focus {
-    background-color: #f5f5f5;
-    transform: translateX(-5px);
+.video-tab:hover {
+    background-color: var(--beige);
 }
 
+/* Primul tab activ implicit */
+.video-tab:first-child {
+    background-color: var(--cream);
+    color: var(--coffee-brown);
+    z-index: 2;
+}
+
+/* Primul tab revine inactiv doar cand este selectat alt tab */
+.video-tabs:has(.video-tab:not(:first-child):focus) .video-tab:first-child {
+    background-color: #ffffff;
+    color: var(--dark-green);
+}
+
+/* Tab activ */
+.video-tab:focus {
+    outline: none;
+    background-color: var(--cream);
+    color: var(--coffee-brown);
+    z-index: 2;
+}
+
+/* Panou iframe */
 .video-content {
-    flex: 1;
-    background-color: #f5f5f5;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: 3px solid var(--dark-green);
+    background-color: var(--cream);
+    border-radius: 4px;
     padding: 0.5rem;
     position: relative;
-    z-index: 1;
+    z-index: 0;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .video-content iframe {
     width: 100%;
-    height: 100%;
+    max-width: 100%;
+    height: 350px;
     min-height: 315px;
-    border-radius: 0.3rem;
+    min-width: 0;
+    border-radius: 3px;
+    display: block;
+    border: none;
 }
 
-@media (max-width: 767px) {
-    .video-flex-container {
-        flex-direction: column;
+@media (min-width: 768px) and (max-width: 1199px) {
+    .video-container {
+        min-width: 0;
+        max-width: 100%;
     }
-    
-    .video-tabs {
-        position: static;
-        flex-direction: row;
-        justify-content: center;
-        margin-bottom: 0;
-    }
-    
+
     .video-tab {
-        transform: none;
-        border-left: none;
-        border-bottom: 4px solid #844d01;
-        border-radius: 0.5rem 0.5rem 0 0;
-        margin-right: 0.5rem;
-        margin-bottom: 0;
+        flex-basis: 100%;
+        padding-inline: 0.75rem;
     }
-    
-    .video-tab:hover, .video-tab:focus {
-        transform: translateY(-5px);
+
+    .video-content iframe {
+        height: 300px;
+        min-height: 240px;
     }
 }
 
-/* CORECTIE: Container pentru a controla dimensiunea videoclipului */
+/* Responsive */
+@media (max-width: 767px) {
+    .video-tabs {
+        flex-wrap: wrap;
+    }
+
+    .video-tab {
+        flex: 1;
+        flex-basis: 100%;
+        text-align: center;
+        font-size: 0.85rem;
+        padding: 0.5rem 0.8rem;
+    }
+
+    .video-content iframe {
+        height: 220px;
+        min-height: 180px;
+    }
+}
+
+/* Container video propriu */
 #video-container {
-    max-width: 800px; /* Limita maxima pentru a nu deveni prea lat */
-    min-width: 300px; /* Limita minima pentru ecrane mici */
-    width: 100%;      /* Ocupa toata latimea disponibila, pana la max-width */
-    margin: 2rem auto; /* Centrare pe orizontala */
-    border: 5px inset var(--coffee-brown);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    border-radius: 8px;
-    overflow: hidden; /* Previne depasirea containerului */
-}
-
-/* Se asigura ca video-ul umple containerul */
-#video-container video {
     width: 100%;
-    height: auto;
-    display: block; /* Elimina spatiul de sub video */
-}
-
-/* Stilul pentru subtitrari (VTT) */
-::cue {
-    background-color: rgba(255, 255, 255, 0.3); /* Background alb transparent */
-    color: var(--coffee-brown, #6F4E37); /* Culoare text inchisa */
-    font-family: 'Inconsolata', monospace;
-    font-size: 1.2rem;
-    font-weight: bold;
-}
-
-/* Stil pentru primul cue (cel de la secunda 0) */
-::cue(b) {
-    /* Centrare verticala si orizontala */
+    margin: 2rem auto;
     text-align: center;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 80%; /* Ocupa 80% din latimea videoclipului */
 }
 
+#video-container video {
+    display: block;
+    width: min(100%, 800px);
+    height: auto;
+    margin: 0 auto;
+    border: 5px inset var(--coffee-brown);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Task 4: subtitrari VTT */
+::cue {
+    background: transparent;
+    color: white;
+    text-shadow: 1px 1px 2px black, -1px -1px 2px black, 0 0 4px black;
+    font-family: 'Inconsolata', monospace;
+    font-size: 1rem;
+}

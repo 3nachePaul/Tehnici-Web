@@ -1,0 +1,39 @@
+<!-- Etapa5.1 -->
+<% if (typeof galerie !== "undefined" && galerie && galerie.imagini && galerie.imagini.length) { %>
+<!-- EXERCITIU: galerie-statica -->
+<section id="galerie-statica" class="galerie-statica">
+    <h2>Galerie statică</h2>
+    <div class="alert alert-primary bootstrap-demo" role="note">
+        Galerie filtrată automat pe intervalul zilei, randată cu un fragment EJS comun.
+        <a class="btn btn-sm btn-warning ms-2" href="/galerie-statica">Vezi pagina galeriei</a>
+    </div>
+    <p>Selecție afișată pentru intervalul: <strong><%= galerie.interval %></strong>.</p>
+    <div class="galerie-grid">
+        <% galerie.imagini.forEach(function(imagine) { %>
+            <figure>
+                <picture>
+                    <source media="(max-width: 767px)" srcset="<%= imagine.cale_mic %>">
+                    <source media="(max-width: 1199px)" srcset="<%= imagine.cale_mediu %>">
+                    <img src="<%= imagine.cale_mare %>" alt="<%= imagine.alt || imagine.nume %>" title="<%= imagine.descriere %>">
+                </picture>
+                <figcaption>
+                    <strong><%= imagine.nume %></strong> — <%= imagine.descriere %>
+                    <% if (imagine.autor || imagine.licenta || imagine.sursa) { %>
+                        <small class="galerie-atribuire">
+                            <% if (imagine.sursa) { %>
+                                <a href="<%= imagine.sursa %>" target="_blank">Sursă</a>
+                            <% } %>
+                            <% if (imagine.autor) { %>
+                                | Autor: <%= imagine.autor %>
+                            <% } %>
+                            <% if (imagine.licenta) { %>
+                                | Licență: <%= imagine.licenta %>
+                            <% } %>
+                        </small>
+                    <% } %>
+                </figcaption>
+            </figure>
+        <% }); %>
+    </div>
+</section>
+<% } %>

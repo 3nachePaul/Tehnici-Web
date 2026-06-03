@@ -1,9 +1,9 @@
 {
-    "cale_baza": "/resurse/ImaginiGenerale/erori",
+    "cale_baza": "resurse/ImaginiGenerale",
     "eroare_default": {
         "titlu": "Eroare Generică",
         "text": "A apărut o problemă. Vă rugăm să reveniți mai târziu.",
-        "imagine": "default.png"
+        "imagine": "404.jpg"
     },
     "info_erori": [
         {
@@ -11,7 +11,7 @@
             "status": true,
             "titlu": "Pagina Nu A Fost Găsită",
             "text": "Ne pare rău, dar pagina pe care o căutați nu există. Poate a fost mutată sau ștearsă.",
-            "imagine": "404.jng"
+            "imagine": "404.jpg"
         },
         {
             "identificator": 403,

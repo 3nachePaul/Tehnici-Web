@@ -1,25 +1,34 @@
+<!-- Etapa0.1, Etapa1.1, Etapa1.20 -->
+<!-- EXERCITIU: index-static, doctype-lang -->
 <!DOCTYPE html>
 <html lang="ro">
 <head>
+    <!-- Etapa1.2 -->
+    <!-- EXERCITIU: meta-seo -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="Enache Paul" content="Cafenea">
+    <meta name="author" content="Enache Paul">
     <meta name="keywords" content="web, project, 2025, techniques, coffee, cafe, bar, sweets, drinks, food, ">
     <meta name="description" content="A web project for 2025 showcasing various techniques. The website is about a coffee shop that serves drinks, sweets and food.">
-    <title>Web Project 2025</title>
-    <link rel="icon" type="image/png" href="../resurse/ico/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="../resurse/ico/favicon.svg" />
-    <link rel="shortcut icon" href="../resurse/ico/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="../resurse/ico/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
-    <link rel="manifest" href="/site.webmanifest" />
+        <title>Web Project 2025</title>
+    <!-- Etapa 1.3: favicon -->
+    <link rel="icon" type="image/png" href="../resurse/ImaginiGenerale/favicon_tehnci_web/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../resurse/ImaginiGenerale/favicon_tehnci_web/favicon.svg" />
+    <link rel="shortcut icon" href="../resurse/ImaginiGenerale/favicon_tehnci_web/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../resurse/ImaginiGenerale/favicon_tehnci_web/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Our Coffee Shop" />
+    <meta name="msapplication-TileColor" content="#6F4E37" />
+    <link rel="manifest" href="../resurse/ImaginiGenerale/favicon_tehnci_web/site.webmanifest" />
     <link rel="stylesheet" href="../css/grid.css">
     <link rel="stylesheet" href="../css/table.css">
-    <link rel="stylesheet" href="../css/video.css">
+    <link rel="stylesheet" href="../css/video.css?v=3">
     <link rel="stylesheet" href="../css/arrow.css">
+    <link rel="stylesheet" href="../css/galerie-statica.css?v=2">
+    <link rel="stylesheet" href="../css/galerie-animata.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/menu.css">
     <link rel="stylesheet" href="../css/print.css" media="print">
+    <!-- Etapa 2.4: font extern si iconuri -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,60 +38,84 @@
     <div class="watermark">
         <b>Enache<br>Paul</b>
     </div>
+    <!-- Etapa 1.4: header, main, footer -->
     <header>
-        <h1>Our Coffee Shop</h1>
+        <!-- Etapa 1.6: h1 -->
+        <h1 class="text-reflexie" data-text="Our Coffee Shop">Our Coffee Shop</h1>
         <input type="checkbox" id="hamburger-toggle" class="hamburger-checkbox">
         <label for="hamburger-toggle" class="hamburger-label">
             <span></span>
             <span></span>
             <span></span>
         </label>
+        <!-- Etapa 1.6: navigare cu submeniuri -->
         <nav class="main-nav">
             <ul>
                 <li>
-                    <a href="#top" class="home-link"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                    <a href="#top" class="home-link">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Acasă</span>
+                    </a>
                     <ul class="submenu">
                         <li><a href="#about-us">About Us</a></li>
                         <li><a href="#table">Menu</a></li>
-                        <li><a href="#special-offers">Special Offers</a></li>
+                        <li><a href="#events">Events</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </li>
                 <li>
-                    <a href="#">Galerii</a>
+                    <a href="../despre">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span class="link-text">Despre</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-images"></i>
+                        <span class="link-text">Galerii</span>
+                    </a>
                     <ul class="submenu">
-                        <li><a href="galerie-statica.html">Galerie Statică</a></li>
-                        <li><a href="galerie-dinamica.html">Galerie Dinamică</a></li>
+                        <li><a href="../galerie-statica">Galerie Statică</a></li>
+                        <li><a href="../galerie-dinamica">Galerie Dinamică</a></li>
                     </ul>
                 </li>
-                <li><a href="#about-us">About Us</a></li>
-                <li><a href="#table">Menu</a></li>
-                <li><a href="#special-offers">Special Offers</a></li>
-                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
     <main>
+        <!-- Etapa 1.5: sectionare -->
         <section id="about-us">
-            <h2>About Us</h2>
+            <!-- Etapa 1.6b: hgroup -->
+            <hgroup>
+                <h2>About Us</h2>
+                <p>Discover the story behind Our Coffee Shop</p>
+            </hgroup>
             <section>
                 <h3>Our Story</h3>
                 <p>Learn about our journey and how we started.</p>
+                <!-- Etapa 1.7: blockquote -->
                 <blockquote>
                     <p>"Our coffee shop started with a dream to bring the best coffee experience to our community."</p>
                 </blockquote>
+                <!-- Etapa 1.8: figure + picture responsive -->
                 <figure>
                     <picture>
                         <source media="(max-width: 600px)" srcset="../resurse/ImaginiGenerale/ImagineTask1Telefon.jpg">
                         <source media="(max-width: 1200px)" srcset="../resurse/ImaginiGenerale/ImagineTask1Tableta.jpg">
-                        <img src="../resurse/ImaginiGenerale/ImagineTask1Origial.webp" alt="A cup of coffee">
+                        <img src="../resurse/ImaginiGenerale/ImagineTask1Origial.webp" alt="A cup of coffee" title="A warm cup of freshly brewed coffee">
                     </picture>
-                    <figcaption>And this is what our shoop looks like.</figcaption>
+                    <figcaption>And this is what our shop looks like.</figcaption>
+                <!-- Etapa 1.11: link pe imagine -->
+                <a href="../resurse/ImaginiGenerale/ImagineTask1Origial.webp">
+                    <img src="../resurse/ImaginiGenerale/ImagineTask1Telefon.jpg" alt="Our coffee shop interior - click for full size" title="Click to view full size image">
+                </a>
                 </figure>
+                <div class="imagine-duotone" style="--duotone-image: url('../resurse/ImaginiGenerale/ImagineTask1Origial.webp');" role="img" aria-label="Interiorul cafenelei cu efect duotone"></div>
             </section>
             <section>
                 <h3>Our Mission</h3>
                 <p>Discover our mission and values.</p>
+                <!-- Etapa 1.7: ul -->
                 <ul>
                     <li>Quality Ingredients</li>
                     <li>Exceptional Service</li>
@@ -129,6 +162,12 @@
                             <td>Freshly made sandwich</td>
                             <td>In Stock</td>
                         </tr>
+                        <tr>
+                            <td>Latte</td>
+                            <td>$3.50</td>
+                            <td>Espresso with steamed milk</td>
+                            <td>In Stock</td>
+                        </tr>
                     </tbody>
                     <tfoot>
                         <tr>
@@ -150,17 +189,43 @@
 
         <section id="events">
             <h2>Events</h2>
-            </section>
+            <!-- Etapa 1.9: time + datetime -->
+            <ol>
+                <li>
+                    <time datetime="2025-04-15T18:00">15 aprilie 2025, ora 18:00</time> —
+                    <b>Coffee Tasting Evening</b> — Degustare de cafele specialty din Etiopia și Columbia.
+                    <br>Confirmări: <meter value="8" min="0" max="50" low="10" high="40" optimum="30" title="8 din 50 locuri ocupate">8/50</meter>
+                </li>
+                <li>
+                    <time datetime="2025-05-10T10:00">10 mai 2025, ora 10:00</time> —
+                    <b>Barista Workshop</b> — Învață să faci latte art cu barista nostru expert.
+                    <br>Confirmări: <meter value="44" min="0" max="50" low="10" high="40" optimum="30" title="44 din 50 locuri ocupate">44/50</meter>
+                </li>
+                <li>
+                    <time datetime="2025-05-24T15:00">24 mai 2025, ora 15:00</time> —
+                    <b>Coffee &amp; Books</b> — Întâlnire literară lunară cu cafea gratuită pentru toți participanții.
+                </li>
+            </ol>
+        </section>
+
+        <hr class="separator-hr">
 
         <section id="announcements">
             <h2>Announcements</h2>
+            <!-- Etapa 1.9/1.10: cuvinte-cheie si taguri semantice -->
             <p><b>Coffee</b> is one of the most popular beverages in the world. It is made from roasted coffee beans, which are the seeds of berries from the <i>Coffea</i> plant. The two most common types of coffee beans are <b>Arabica</b> and <b>Robusta</b>.</p>
             <p>The process of making coffee involves several steps, including <dfn>grinding</dfn> the beans, brewing, and serving. The <abbr title="International Coffee Organization">ICO</abbr> oversees the global coffee trade and ensures quality standards are met.</p>
             <p><strong>Warning:</strong> Consuming too much coffee can lead to health issues such as insomnia and increased heart rate. It is recommended to limit your intake to a moderate amount.</p>
             <p>Many people enjoy coffee for its rich flavor and stimulating effects. As the famous quote goes, <q>Good communication is just as stimulating as black coffee, and just as hard to sleep after.</q></p>
             <p>In recent years, there has been a growing interest in <em>specialty coffee</em>, which focuses on high-quality beans and precise brewing methods. This trend has led to the rise of <ins>third-wave coffee shops</ins>, which emphasize the <s>mass production</s> <ins>artisanal</ins> approach to coffee making.</p>
             <p>For more detailed information, you can refer to the book <cite>The World Atlas of Coffee</cite> by James Hoffmann.</p>
+            <!-- Etapa 1.11: link extern -->
             <p>For more information about coffee, visit <a href="https://www.coffee.org" target="_blank">Coffee.org</a>.</p>
+            <!-- Etapa 1.11: link cu fragment extern si wbr -->
+            <p>More details on Wikipedia:
+                <a href="https://en.wikipedia.org/wiki/Specialty_coffee#Characteristics">https://en.wikipedia.org/<wbr>wiki/Specialty_coffee<wbr>#Characteristics</a>
+            </p>
+            <!-- Etapa1.21, Etapa2.10 -->
             <p>
                 The optimal brewing temperature <mtext style="color: var(--coffee-brown); font-style: italic;">T</mtext> can be estimated using the following formula:
                 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -209,6 +274,81 @@
             </p>
         </section>
 
+        <!-- EXERCITIU: galerie-statica -->
+        <section id="galerie-statica" class="galerie-statica">
+            <h2>Galerie statică</h2>
+            <p>Selecție de imagini originale pentru Our Coffee Shop.</p>
+            <div class="galerie-grid">
+                <figure>
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="../resurse/galerie/mici/pour-over.svg">
+                        <source media="(max-width: 1199px)" srcset="../resurse/galerie/medii/pour-over.svg">
+                        <img src="../resurse/galerie/mari/pour-over.svg" alt="Pour over cu filtru" title="Cafea filtrata manual in ritm lent.">
+                    </picture>
+                    <figcaption><strong>Pour over</strong> — Cafea filtrata manual in ritm lent.</figcaption>
+                </figure>
+                <figure>
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="../resurse/galerie/mici/cold-brew.svg">
+                        <source media="(max-width: 1199px)" srcset="../resurse/galerie/medii/cold-brew.svg">
+                        <img src="../resurse/galerie/mari/cold-brew.svg" alt="Pahar de cold brew" title="Pahar rece cu cuburi de gheata si cafea.">
+                    </picture>
+                    <figcaption><strong>Cold brew</strong> — Pahar rece cu cuburi de gheata si cafea.</figcaption>
+                </figure>
+                <figure>
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="../resurse/galerie/mici/tea-green.svg">
+                        <source media="(max-width: 1199px)" srcset="../resurse/galerie/medii/tea-green.svg">
+                        <img src="../resurse/galerie/mari/tea-green.svg" alt="Ceasca de ceai verde" title="Ceasca de ceai verde cu frunze aromate.">
+                    </picture>
+                    <figcaption><strong>Ceai verde</strong> — Ceasca de ceai verde cu frunze aromate.</figcaption>
+                </figure>
+                <figure>
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="../resurse/galerie/mici/pastry-case.svg">
+                        <source media="(max-width: 1199px)" srcset="../resurse/galerie/medii/pastry-case.svg">
+                        <img src="../resurse/galerie/mari/pastry-case.svg" alt="Vitrina cu patiserie" title="Croissante si prajituri in vitrina cafenelei.">
+                    </picture>
+                    <figcaption><strong>Vitrina cu patiserie</strong> — Croissante si prajituri in vitrina cafenelei.</figcaption>
+                </figure>
+                <figure>
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="../resurse/galerie/mici/lemon-tart.svg">
+                        <source media="(max-width: 1199px)" srcset="../resurse/galerie/medii/lemon-tart.svg">
+                        <img src="../resurse/galerie/mari/lemon-tart.svg" alt="Tarta cu lamaie" title="Felie luminoasa de tarta cu lamaie.">
+                    </picture>
+                    <figcaption><strong>Tarta cu lamaie</strong> — Felie luminoasa de tarta cu lamaie.</figcaption>
+                </figure>
+                <figure>
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="../resurse/galerie/mici/cafe-books.svg">
+                        <source media="(max-width: 1199px)" srcset="../resurse/galerie/medii/cafe-books.svg">
+                        <img src="../resurse/galerie/mari/cafe-books.svg" alt="Cafea langa carti" title="Pauza de lectura cu o cafea calda.">
+                    </picture>
+                    <figcaption><strong>Cafea si carti</strong> — Pauza de lectura cu o cafea calda.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- EXERCITIU: galerie-animata -->
+        <section id="galerie-animata" class="galerie-animata">
+            <h2>Galerie animată</h2>
+            <div class="galerie-animata-cadru" style="--prima-imagine: url('../resurse/galerie/mari/espresso-steam.svg');">
+                <div class="galerie-animata-slide">
+                    <img src="../resurse/galerie/mari/espresso-steam.svg" alt="Ceasca de espresso cu abur" title="Ceasca de espresso cu abur cald.">
+                </div>
+                <div class="galerie-animata-slide">
+                    <img src="../resurse/galerie/mari/copper-machine.svg" alt="Espressor de cupru" title="Espressor stilizat pregatit pentru prima cafea.">
+                </div>
+                <div class="galerie-animata-slide">
+                    <img src="../resurse/galerie/mari/grinder-beans.svg" alt="Rasnita cu boabe de cafea" title="Boabe proaspete langa rasnita cafenelei.">
+                </div>
+                <div class="galerie-animata-slide">
+                    <img src="../resurse/galerie/mari/night-counter.svg" alt="Tejghea de cafenea seara" title="Lumini calde peste tejgheaua cafenelei.">
+                </div>
+            </div>
+        </section>
+
         <section id="onlineUsers">
             <h2>Online Users</h2>
             </section>
@@ -228,9 +368,10 @@
                     <h3>Videos</h3>
                     <p>Watch our videos:</p>
                     <div class="video-flex-container">
+                        <!-- Etapa 1.11: target iframe -->
                         <div class="video-tabs">
                             <a href="https://www.youtube.com/embed/MYPVQccHhAQ" target="video-iframe" class="video-tab">Video 1</a>
-                            <a href="https://www.youtube.com/watch?v=jhlCWuK0V8s" target="video-iframe" class="video-tab">Video 2</a>
+                            <a href="https://www.youtube.com/embed/jhlCWuK0V8s" target="video-iframe" class="video-tab">Video 2</a>
                         </div>
                         <div class="video-content">
                             <iframe name="video-iframe" width="560" height="315" src="https://www.youtube.com/embed/MYPVQccHhAQ" frameborder="0" allowfullscreen></iframe>
@@ -243,12 +384,14 @@
                     <object data="../resurse/coffee_menu.pdf" type="application/pdf" width="500" height="678">
                         <p>Your browser does not support PDF viewing. <a href="../resurse/coffee_menu.pdf">Download Menu</a></p>
                     </object>
-                    <p><a href="../resurse/coffee_menu.pdf">Download Menu</a></p>
+                    <!-- Etapa 1.11: download -->
+                    <p><a href="../resurse/coffee_menu.pdf" download="meniu_our_coffeeshop.pdf">Download Menu</a></p>
                 </article>
             </section>
         </section>
     </main>
 
+    <!-- Etapa 1.12: details + summary -->
     <details>
         <summary>Frequently Asked Questions</summary>
         <section>
@@ -294,9 +437,11 @@
     </details>
 
     <footer id="contact">
+        <!-- Etapa 2.4: iconuri Font Awesome -->
         <h2>Contact Us<i class="fa-duotone fa-solid fa-mug-hot" style="--fa-primary-color: #844d01; --fa-secondary-color: #844d01;"></i></h2>
         <p>Get in touch with us for more information.</p>
         <i class="fa-solid fa-cookie fa-spin-pulse"></i>
+        <!-- Etapa 1.13: address + contact -->
         <address>
             <p>Call us: <a href="tel:+15551234567">555-123-4567</a></p>
             <p>Visit us: <a href="https://www.google.com/maps?q=Facultatea+de+Matematica+si+Informatica" target="_blank">Str. Academiei, Bucuresti</a></p>
@@ -305,12 +450,18 @@
             <p>Chat with us: <a href="https://wa.me/15551234567">WhatsApp</a></p>
         </address>
         <p>You can do <a href="https://contexto.me/" target="_blank">This</a> while you wait for your order.</p>
+        <!-- Etapa 1.11: link sus -->
         <p><a href="#top">Back to top</a></p>
+        <!-- Etapa 1.14: copyright + time -->
         <small>© Copyright <time datetime="2025-03-25">25 martie 2025</time></small>
         <p class="print-banner">Acesta este un proiect școlar!</p>
     </footer>
-    <a href="#top" id="link-top" aria-label="Back to top">
-        <p>↑</p>
-    </a>
+    <!-- Etapa 2.7: link top -->
+    <div id="link-top-wrapper">
+        <a href="#top" id="link-top" aria-label="Back to top">
+            <div id="con"></div>
+        </a>
+        <span id="link-top-tooltip">text informativ</span>
+    </div>
 </body>
 </html>

@@ -1,0 +1,66 @@
+/* Etapa5.3, Etapa6.3 */
+// EXERCITIU: bootstrap-custom - customizare Bootstrap prin SASS
+
+$primary: #6f4e37;
+$secondary: #d2b48c;
+$success: #556b2f;
+$warning: #ff8c42;
+$light: #f1ebd7;
+$dark: #2b1d14;
+
+$body-bg: #fffaf0;
+$body-color: #2b1d14;
+$link-color: $primary;
+$link-hover-color: $warning;
+
+$theme-colors: (
+    "primary": $primary,
+    "secondary": $secondary,
+    "success": $success,
+    "warning": $warning,
+    "light": $light,
+    "dark": $dark
+);
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 820px,
+    lg: 1180px,
+    xl: 1320px,
+    xxl: 1540px
+);
+
+$border-radius: 0.7rem;
+$border-radius-sm: 0.4rem;
+$border-radius-lg: 1rem;
+$border-width: 2px;
+$btn-border-width: 2px;
+$font-family-base: 'Inconsolata', monospace;
+$font-size-base: 1rem;
+$h1-font-size: $font-size-base * 2.8;
+$h2-font-size: $font-size-base * 2;
+$h3-font-size: $font-size-base * 1.55;
+$btn-font-weight: 800;
+$input-btn-padding-y: 0.55rem;
+$input-btn-padding-x: 1rem;
+$input-border-width: 2px;
+$input-border-color: $primary;
+$input-focus-border-color: $warning;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba(255, 140, 66, 0.22);
+$form-range-thumb-width: 1.5rem;
+$form-range-thumb-height: 1.5rem;
+$form-range-thumb-bg: $warning;
+$form-range-thumb-active-bg: $secondary;
+$form-range-track-bg: mix($secondary, $light, 45%);
+$form-range-track-height: 0.55rem;
+$form-switch-color: $primary;
+$form-switch-focus-color: $warning;
+$form-switch-checked-color: $warning;
+$form-switch-checked-bg-color: $dark;
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+.bootstrap-demo {
+    margin: 1rem 0;
+}

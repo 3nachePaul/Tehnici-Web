@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Roluri - Our Coffee Shop</title>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    <main>
+        <!-- Etapa8.11 -->
+        <!-- EXERCITIU: sistem_utilizatori-admin-roluri -->
+        <section class="panou-formular-utilizator">
+            <h2>Alocare roluri</h2>
+            <form method="post" action="/admin/roluri" class="formular-utilizator">
+                <label>Utilizator<select class="form-select" name="id_utilizator"><% utilizatori.forEach(u => { %><option value="<%= u.id %>"><%= u.username %> - <%= u.nume %> <%= u.prenume %></option><% }) %></select></label>
+                <label>Rol<select class="form-select" name="id_rol"><% roluri.forEach(r => { %><option value="<%= r.id %>"><%= r.nume %></option><% }) %></select></label>
+                <label>Data inceput<input class="form-control" type="date" name="data_inceput"></label>
+                <label><input type="checkbox" name="inceput_nedeterminat"> perioada nedeterminata</label>
+                <label>Data final<input class="form-control" type="date" name="data_expirare"></label>
+                <label><input type="checkbox" name="final_nedeterminat"> perioada nedeterminata</label>
+                <button class="btn btn-primary" type="submit">Aloca rol</button>
+            </form>
+        </section>
+        <section>
+            <h2>Roluri active/inregistrate</h2>
+            <table class="table table-sm table-striped table-bordered">
+                <thead><tr><th>Utilizator</th><th>Rol</th><th>Inceput</th><th>Final</th><th></th></tr></thead>
+                <tbody>
+                    <% asocieri.forEach(function(a) { %>
+                        <tr>
+                            <td><%= a.username %></td><td><%= a.rol %></td><td><%= a.data_inceput || 'nedeterminat' %></td><td><%= a.data_expirare || 'nedeterminat' %></td>
+                            <td><form method="post" action="/admin/roluri/sterge"><input type="hidden" name="id_asociere" value="<%= a.id %>"><button class="btn btn-sm btn-outline-danger">sterge</button></form></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* Etapa3.2 */
+/* EXERCITIU: css-printare */
+
+/* Margini stanga/dreapta */
+@page :left {
+    margin-left: 2.5cm;
+    margin-right: 0.5cm;
+}
+
+@page :right {
+    margin-left: 0.5cm;
+    margin-right: 2.5cm;
+}
+
+/* Elemente ascunse la print */
+nav,
+.hamburger-label,
+.hamburger-checkbox,
+#link-top,
+#link-top-wrapper,
+#link-top-tooltip,
+.video-tabs,
+.video-content,
+.video-flex-container,
+#video-container,
+iframe,
+video,
+audio,
+img,
+picture,
+figure,
+figcaption,
+object,
+embed,
+.fa-spin-pulse,
+.fa-mug-hot {
+    display: none !important;
+}
+
+/* Banner print */
+.print-banner {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 10%;
+    box-sizing: border-box;
+    width: 80%;
+    margin: 0;
+    text-align: center;
+    border: 2px dotted black;
+    padding: 0.6rem 1rem;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #000;
+    background: #fff;
+}
+
+/* Link sus ascuns la print */
+a[href="#top"],
+a[href="/#top"] {
+    display: none !important;
+}
+
+/* Layout simplificat la print */
+main {
+    display: block !important;
+}
+
+main > section {
+    display: block !important;
+    page-break-inside: avoid;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    margin: 0.3cm 0 !important;
+    padding: 0.3cm !important;
+    background: #fff !important;
+    border-radius: 0 !important;
+}
+
+/* Linkuri ca text simplu */
+a,
+a:visited,
+a:hover,
+a:active {
+    color: #000 !important;
+    text-decoration: none !important;
+    background: none !important;
+    outline: none !important;
+}
+
+a[href^="http"]::before,
+a[href^="http"]::after {
+    content: none !important;
+}
+
+/* H1 pe prima pagina */
+header {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    page-break-after: always;
+    break-after: page;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center;
+}
+
+header h1 {
+    display: block !important;
+    text-align: center;
+    text-decoration: underline;
+    font-size: 2.5em;
+    margin: 0;
+    color: #000;
+}
+
+/* Footer pe pagina noua */
+footer {
+    page-break-before: always;
+    break-before: page;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+/* Watermark */
+.watermark {
+    display: flex !important;
+    position: fixed;
+    top: 0.3cm;
+    right: 0.3cm;
+    width: 100px;
+    height: 2cm;
+    border: 3px double #000;
+    opacity: 0.65;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.75em;
+    font-weight: bold;
+    background: #fff;
+    z-index: 9999;
+}
+
+/* Evita ruperea blocurilor */
+section, article, table, blockquote {
+    page-break-inside: avoid;
+}
+
+h2, h3 {
+    page-break-after: avoid;
+    color: #000;
+}
+
+/* Borduri tabel */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    border: 2px solid #000 !important;
+}
+
+th, td {
+    border: 1px solid #000 !important;
+    padding: 0.2cm;
+    color: #000 !important;
+    background: #fff !important;
+}
+
+/* Reset body */
+body {
+    font-family: serif;
+    color: #000;
+    background: #fff;
+    font-size: 12pt;
+    margin: 0;
+}

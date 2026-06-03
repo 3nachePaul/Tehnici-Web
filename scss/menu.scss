@@ -1,248 +1,352 @@
-/* Variabile CSS pentru tema cromatica */
-body {
-  --menu-bg-color: #f0f0f0;
-  --menu-text-color: var(--coffee-brown, #6F4E37);
-  --menu-hover-bg: var(--beige, #D2B48C);
-  --submenu-gradient-start: white;
-  --submenu-gradient-end: black;
-  --hamburger-bar-color: var(--coffee-brown, #6F4E37);
-  --hamburger-anim-color1: var(--warm-orange, #FF8C42);
-  --hamburger-anim-color2: var(--dark-green, #556B2F);
-}
+/* Etapa3.1, Etapa3.5 */
+/* EXERCITIU: variante-meniu */
 
-/* Variabile SASS */
-$transition-speed: 0.4s;
-$font-size-large: 1.2rem;
-$font-size-medium: 1rem;
-$font-size-small: 1.1rem;
-$hamburger-animation-duration: 1.5s;
-$hamburger-bar-count: 3;
-$hamburger-stagger-delay: 0.2s; // Diferenta t milisecunde
+$transition-speed: 0.45s;
+$transition-easing: ease;
+$menu-height: 3.75rem;
+$submenu-min-width: 11rem;
+$mobile-width: 250px;
+$nav-font: 'Inconsolata', monospace;
 
-/* Mixin pentru tranzitii */
-@mixin transition($properties...) {
-  transition: $properties $transition-speed ease-in-out;
-}
-
-/* Bonus2 etapa 3: Animatia pentru barele hamburger-ului */
-@keyframes hamburger-animation {
-  0% {
-    background-color: var(--hamburger-bar-color);
-    transform: scaleX(1);
-    opacity: 0.5;
-  }
-  50% {
-    background-color: var(--hamburger-anim-color1);
-    transform: scaleX(1.5) rotate(180deg);
-    opacity: 1;
-  }
-  100% {
-    background-color: var(--hamburger-anim-color2);
-    transform: scaleX(1) rotate(360deg);
-    opacity: 0.8;
-  }
-}
-
-/* Stil de baza pentru navigare */
-.main-nav {
-  background-color: var(--menu-bg-color);
-  padding: 0.5rem 1rem;
-  box-shadow: var(--box-shadow);
-  border-radius: var(--border-radius);
-  font-family: 'Inconsolata', monospace;
-  
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+%menu-link {
     display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
+    gap: 0.45rem;
+    min-height: $menu-height;
+    box-sizing: border-box;
+    color: var(--menu-text-color);
+    text-decoration: none;
+    font-weight: 800;
+    text-shadow: 0 0 1px var(--menu-text-shadow);
+    transition: color $transition-speed $transition-easing;
 
-    li {
-      position: relative;
-      a {
-        display: block;
-        padding: 0.8rem 1.2rem;
-        text-decoration: none;
-        color: var(--menu-text-color);
-        font-size: $font-size-large;
-        font-weight: bold;
-        @include transition(font-size);
-        .fa-house { display: none; }
-      }
-      &:hover > a { font-size: 1.4rem; }
-      .submenu {
-        display: block;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background-color: var(--menu-hover-bg);
-        padding: 0;
-        border-radius: 0 0 var(--border-radius) var(--border-radius);
-        box-shadow: var(--box-shadow);
-        transform: scaleY(0);
-        transform-origin: top;
-        opacity: 0;
-        visibility: hidden;
-        @include transition(transform, opacity, visibility);
-        min-width: 100%;
-        white-space: nowrap;
-        
-        li a {
-          font-size: 1rem;
-          padding: 0.7rem 1.5rem;
-          position: relative;
-          overflow: hidden;
-          &::before, &::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(var(--submenu-gradient-start), var(--submenu-gradient-end));
-            transform: scaleY(0);
-            transform-origin: bottom;
-            @include transition(transform);
-          }
-          &::before { left: 0; }
-          &::after { right: 0; }
-        }
-        li:hover a {
-          &::before, &::after {
-            transform: scaleY(1);
-            transform-origin: top;
-          }
-        }
-      }
-      &:hover > .submenu {
-        transform: scaleY(1);
+    &:hover {
+        color: var(--menu-hover-text-color);
+    }
+}
+
+body {
+    --menu-bg-color: #050505;
+    --menu-text-color: #ffffff;
+    --menu-hover-text-color: #f6f100;
+    --menu-text-shadow: #2649ff;
+    --menu-submenu-bg-color: #050505;
+    --menu-submenu-border-color: #252525;
+    --hamburger-bar-color: #050505;
+    --hamburger-anim-color1: var(--menu-hover-text-color);
+    --hamburger-anim-color2: #050505;
+}
+
+/* Etapa3.4 */
+@keyframes hamburger-animation {
+    0% {
+        background-color: var(--hamburger-bar-color);
+        transform: scaleX(1);
+        opacity: 0.65;
+    }
+    50% {
+        background-color: var(--hamburger-anim-color1);
+        transform: scaleX(1.35);
         opacity: 1;
-        visibility: visible;
-      }
     }
-  }
+    100% {
+        background-color: var(--hamburger-anim-color2);
+        transform: scaleX(1);
+        opacity: 0.85;
+    }
 }
 
-.hamburger-checkbox, .hamburger-label {
-  display: none;
-}
-
-/* Stiluri pentru ecrane medii */
-@media (max-width: 1199px) {
-  .main-nav ul li {
-    a {
-      font-size: $font-size-medium;
-      padding: 0.7rem 1rem;
-    }
-    &:hover > a {
-      font-size: 1.1rem;
-    }
-  }
-  .home-link {
-    span { display: none; }
-    .fa-house {
-      display: inline;
-      font-size: 1.5rem;
-    }
-  }
-}
-
-/* Stiluri pentru ecrane mici (cu bonusuri) */
-@media (max-width: 767px) {
-  header {
+header {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 1rem;
-  }
-  
-  /* Bonus1 etapa 3: Stilul pentru containerul hamburger */
-  .hamburger-label {
-    display: flex;
-    flex-direction: column;
-    width: 30px;
-    height: 21px;
-    cursor: pointer;
-    z-index: 101;
+    justify-content: space-between;
+    gap: 0.85rem;
     position: relative;
-    
-    span {
-      display: block;
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: var(--hamburger-bar-color);
-      border-radius: 10px;
-      @include transition(all);
-      
-      &:nth-child(1) { top: 0; }
-      &:nth-child(2) { top: 9px; }
-      &:nth-child(3) { top: 18px; }
+    padding: 1rem;
+}
 
-      animation-name: hamburger-animation;
-      animation-duration: $hamburger-animation-duration;
-      animation-iteration-count: infinite;
-      animation-direction: alternate;
-    }
-
-    /* Bonus3 etapa 3: Generarea delay-urilor succesive cu @for */
-    @for $i from 1 through $hamburger-bar-count {
-      span:nth-child(#{$i}) {
-        animation-delay: #{$i * $hamburger-stagger-delay};
-      }
-    }
-  }
-  
-  .main-nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 250px;
-    height: 100%;
+.main-nav {
     background-color: var(--menu-bg-color);
-    transform: translateX(100%);
-    @include transition(transform);
-    z-index: 100;
+    border-radius: 0;
+    box-shadow: var(--box-shadow);
+    font-family: $nav-font;
+    flex: 1 1 520px;
+
     ul {
-      flex-direction: column;
-      padding-top: 5rem;
-      align-items: flex-start;
-      li a { font-size: $font-size-small; }
-    }
-  }
-  
-  .hamburger-checkbox:checked {
-    & ~ .hamburger-label span {
-      animation: none;
-      &:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
-      }
-      &:nth-child(2) {
-        opacity: 0;
-      }
-      &:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -6px);
-      }
-    }
-    & ~ .main-nav {
-      transform: translateX(0);
-    }
-  }
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
 
-  .main-nav ul li .submenu {
-      position: relative;
-      width: 100%;
-      box-shadow: none;
-      border-radius: 0;
-      transform: scaleX(0);
-      transform-origin: left;
-      display: none;
-  }
+        li {
+            position: relative;
 
-  .main-nav ul li:hover > .submenu {
-      transform: scaleX(1);
-      display: block;
-  }
+            > a {
+                @extend %menu-link;
+                padding: 0 1.6rem;
+                font-size: 1.25rem;
+            }
+
+            .submenu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 30;
+                display: block;
+                min-width: $submenu-min-width;
+                padding: 0;
+                background-color: var(--menu-submenu-bg-color);
+                border: 1px solid var(--menu-submenu-border-color);
+                box-shadow: var(--box-shadow);
+                transform: scale(0, 0);
+                transform-origin: top center;
+                opacity: 0;
+                visibility: hidden;
+                white-space: nowrap;
+                transition:
+                    transform $transition-speed $transition-easing,
+                    opacity $transition-speed $transition-easing,
+                    visibility $transition-speed $transition-easing;
+
+                li {
+                    width: 100%;
+
+                    a {
+                        @extend %menu-link;
+                        justify-content: flex-start;
+                        min-height: auto;
+                        padding: 0.75rem 1.2rem;
+                        font-size: 1.05rem;
+                    }
+                }
+            }
+
+            &:hover > .submenu,
+            &:focus-within > .submenu {
+                transform: scale(1, 1);
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+
+    .home-link {
+        .fa-house {
+            display: inline-block;
+            font-size: 1.25em;
+        }
+
+        /* Etapa3.3, Etapa3.4 */
+        span {
+            display: inline-block;
+            max-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            opacity: 0;
+            transition:
+                max-width $transition-speed $transition-easing,
+                opacity $transition-speed $transition-easing;
+        }
+
+        &:hover span,
+        &:focus span {
+            max-width: 7rem;
+            opacity: 1;
+        }
+    }
+}
+
+.hamburger-checkbox,
+.hamburger-label {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    header {
+        justify-content: flex-start;
+    }
+
+    .main-nav {
+        flex: 1 1 260px;
+
+        ul {
+            li {
+                > a {
+                    padding: 0 1rem;
+                    font-size: 1rem;
+
+                    > span,
+                    .link-text {
+                        display: none;
+                    }
+
+                    i {
+                        font-size: 1.45rem;
+                    }
+                }
+            }
+        }
+
+        .home-link {
+            span {
+                display: none;
+            }
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        padding-left: 3.4rem;
+    }
+
+    .hamburger-label {
+        display: flex;
+        flex-direction: column;
+        width: 32px;
+        height: 24px;
+        cursor: pointer;
+        z-index: 101;
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+
+        span {
+            display: block;
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            border-radius: 0;
+            background: var(--hamburger-bar-color);
+            transition: transform $transition-speed $transition-easing, opacity $transition-speed $transition-easing;
+            animation-name: hamburger-animation;
+            animation-duration: 1.5s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+        @for $i from 1 through 3 {
+            span:nth-child(#{$i}) {
+                top: #{($i - 1) * 10}px;
+                animation-delay: #{$i * 0.2}s;
+            }
+        }
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        width: $mobile-width;
+        max-width: 80vw;
+        min-height: 100vh;
+        padding-top: 3.25rem;
+        transform: translateX(-100%);
+        transition: transform $transition-speed $transition-easing;
+
+        ul {
+            flex-direction: column;
+            align-items: stretch;
+
+            li {
+                width: 100%;
+
+                > a {
+                    justify-content: center;
+                    min-height: 2.65rem;
+                    padding: 0.35rem 1.2rem;
+                    font-size: 1rem;
+
+                    > span,
+                    .link-text {
+                        display: inline;
+                    }
+                }
+
+                &:first-child > a {
+                    font-size: 0;
+
+                    i {
+                        font-size: 1.1rem;
+                    }
+
+                    span {
+                        display: none;
+                    }
+                }
+
+                .submenu {
+                    position: relative;
+                    top: auto;
+                    left: auto;
+                    width: 100%;
+                    min-width: 0;
+                    max-height: 0;
+                    overflow: hidden;
+                    border: 0;
+                    box-shadow: none;
+                    transform: none;
+                    opacity: 1;
+                    visibility: visible;
+                    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+                    -webkit-mask-size: 100% 0%;
+                    -webkit-mask-position: top;
+                    -webkit-mask-repeat: no-repeat;
+                    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+                    mask-size: 100% 0%;
+                    mask-position: top;
+                    mask-repeat: no-repeat;
+                    transition:
+                        max-height 0.55s $transition-easing,
+                        -webkit-mask-size 0.55s $transition-easing,
+                        mask-size 0.55s $transition-easing;
+
+                    li a {
+                        justify-content: center;
+                        padding: 0.65rem 1rem;
+                    }
+                }
+
+                &:hover > .submenu,
+                &:focus-within > .submenu {
+                    max-height: 18rem;
+                    -webkit-mask-size: 100% 180%;
+                    mask-size: 100% 180%;
+                }
+            }
+        }
+    }
+
+    .hamburger-checkbox:checked {
+        ~ .hamburger-label {
+            span {
+                animation: none;
+                background: var(--menu-text-color);
+            }
+
+            span:nth-child(1) {
+                transform: rotate(45deg) translate(7px, 7px);
+            }
+
+            span:nth-child(2) {
+                opacity: 0;
+            }
+
+            span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+
+        ~ .main-nav {
+            transform: translateX(0);
+        }
+    }
 }
